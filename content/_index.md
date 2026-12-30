@@ -20,6 +20,8 @@ chapter: false
 
 &emsp; **Internship Duration:** From 12/10/2026 to 31/12/2026
 
+![Profile picture](/images/avatar.jpg?width=200px)
+
 ### Report Content
 
 1.  [Worklog](1-Worklog/)
