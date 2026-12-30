@@ -77,9 +77,9 @@ Nhóm dùng các dịch vụ AWS cơ bản thay cho Amazon GameLift, vì muốn 
 
 Số bước khớp với mũi tên 1-12 trên sơ đồ kiến trúc. Mỗi máy EC2 chạy 3 process server. Mỗi process là một slot và chạy một trận, nên một máy chạy được 3 trận (6 người chơi) cùng lúc.
 
-![Sơ đồ kiến trúc](/images/2-Proposal/architecture.svg)
+![Sơ đồ kiến trúc](/images/2-Proposal/architecture.png)
 
-![12 bước trên sơ đồ](/images/2-Proposal/architecture-steps.svg)
+![12 bước trên sơ đồ](/images/2-Proposal/architecture-steps.png)
 
 ### A. Luồng người chơi
 

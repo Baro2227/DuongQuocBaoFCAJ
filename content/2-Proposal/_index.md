@@ -77,9 +77,9 @@ We build this with basic AWS services instead of Amazon GameLift, because we wan
 
 The step numbers match the arrows 1-12 on the architecture diagram. One EC2 instance runs 3 server processes. Each process is one slot and hosts one match, so one instance can host 3 matches (6 players) at the same time.
 
-![Architecture diagram](/images/2-Proposal/architecture.svg)
+![Architecture diagram](/images/2-Proposal/architecture.png)
 
-![The 12 steps on the diagram](/images/2-Proposal/architecture-steps.svg)
+![The 12 steps on the diagram](/images/2-Proposal/architecture-steps.png)
 
 ### A. Player flow
 
