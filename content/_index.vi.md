@@ -19,6 +19,8 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 12/10/2026 đến ngày 31/12/2026
 
+![Ảnh đại diện](/images/avatar.jpg?width=200px)
+
 ### Nội dung báo cáo
 
 1.  [Worklog](1-Worklog/)
