@@ -1,59 +1,57 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+date: 2026-12-14
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 9
 
-### Mục tiêu tuần 9:
+- Đưa nhiều trận trên 1 EC2 (3 slot mỗi máy) vào MVP.
+- Đo RAM và CPU của 1 process Unity server trên t3.small.
+- Định tuyến WebSocket theo port qua CloudFront (/ws/&lt;host&gt;/&lt;port&gt;).
+- Cho Unity client kết nối tới đúng port mà matchmaker trả về.
+- Test 3 trận song song trên 1 EC2.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc cần triển khai trong tuần này
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 25 | - Quyết định đưa nhiều trận/máy vào MVP, 3 slot mỗi máy và buffer 2 (chốt số sau khi đo RAM) <br> - Chọn cách làm: mỗi port (7777, 7778, 7779) một process Unity server trên mỗi EC2 | 14/12/2026 | 14/12/2026 | <https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html> |
+| 26 | - Viết code: systemd template unit mm-server@port, serverId = instance-id:port <br> - Sửa CloudFront Function để định tuyến /ws/host/port <br> - Sửa Fleet Monitor để gom slot theo máy <br> - Sửa Matchmaker để chọn slot trống <br> - Đo RAM và CPU của 1 process server bằng top | 15/12/2026 | 15/12/2026 | <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/helper-functions-origin-modification.html> |
+| 27 | - Tạo Launch Template version multi-slot (mỗi EC2 đăng ký 3 slot) <br> - Mở port 7777-7779 trong SG, chỉ cho prefix list của CloudFront <br> - Publish CloudFront Function, test port 7777 và 7778 (đạt), port 22 (403) <br> - Deploy Fleet Monitor và Matchmaker, đặt SLOTS = 3 và BUFFER = 2 <br> - Đổi đường dẫn của client thành /ws/host/port (branch fix/ws-port) và push | 18/12/2026 | 18/12/2026 | <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/helper-functions-origin-modification.html> |
+| 28 | - Chuyển git sang tài khoản GitHub Baro2227 (Khang thêm mình làm collaborator) <br> - Build Linux Server và WebGL từ cùng một commit, upload Server.zip và bản web, bật versioning cho cả 2 S3 bucket <br> - Test một trận qua web trên slot 7778 (status 101) <br> - Thêm nút Logout bằng code <br> - Test 3 trận song song trên 1 EC2 | 19/12/2026 | 19/12/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html> |
 
+### Kết quả đạt được tuần 9
 
-### Kết quả đạt được tuần 9:
+- Đưa nhiều trận/máy vào MVP: 3 trận mỗi EC2 (SLOTS 3, BUFFER 2).
+- Đo 1 process Unity server trên t3.small: khoảng 136 MB RAM, CPU khoảng 1.3-1.7% khi rảnh và 2.0-2.7% khi đang đấu, nên t3.small đủ chỗ cho 3 process.
+- Mỗi EC2 chạy 3 process Unity server (7777, 7778, 7779) bằng systemd template unit mm-server@port. serverId = instance-id:port.
+- Fleet Monitor đếm theo slot, bảo vệ máy có ít nhất 1 slot bận và chỉ terminate máy khi mọi slot đều chết.
+- Matchmaker chọn slot trống theo kiểu bin packing (dồn vào ít máy nhất).
+- CloudFront Function định tuyến /ws/host/port. Đã test: 7777 và 7778 đạt, port 22 trả về 403.
+- Trận qua web trên slot 7778 kết nối bằng wss với status 101.
+- Test 3 trận song song trên 1 EC2. Đạt ngày 19/12.
+- Học được: systemd template unit, bin packing để chọn slot, CloudFront Function định tuyến theo port, S3 versioning, và bản WebGL với Server phải build từ cùng một commit khi scene thay đổi.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Khó khăn và cách giải quyết
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+| Khó khăn | Cách giải quyết |
+| --- | --- |
+| Gõ nhầm biến môi trường SLOT thay vì SLOTS, nên code dùng giá trị mặc định 1 và wanted ra 2 | Xem log DESIRED\_CHANGED (có hiện slots), rồi sửa tên biến thành SLOTS |
+| ps -C không tìm thấy process Unity, vì tên của nó là "Unity Main Thre" | Dùng top -d 3 -n 2 để đọc CPU và RAM |
+| Khang đang refactor cùng các file matchmaking trên branch graphic/-redesign-the-UI | Tạo branch fix/ws-port từ branch đó và chỉ sửa 1 dòng trong NetworkSession.cs |
+| Unity tự đổi file ProjectSettings nên chúng hiện trong git | Stash lại ("unity auto settings 18-12") và chỉ git add từng file cần, không dùng commit -am |
+| Server trong Editor tự đăng ký lên AWS vì có file \~/.mm-server-key, và port 7777 bị kẹt sau lần Play trước | Cất file key đi chỗ khác và khởi động lại Unity |
+| Tài khoản test p5 bị lỗi mật khẩu | Bỏ p5, dùng p1, p2, p3, p4, p6, p7 để test |
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Kế hoạch tuần tiếp theo
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Ôn Week 9 bằng bài test tình huống (vì sao SG cần port 7777-7779, vì sao slot trên EC2 này không được ghép nhầm sang EC2 khác, bin packing, vì sao scale in tính theo máy).
+- Xử lý các trường hợp đặc biệt khi chạy nhiều slot: một process server hoặc cả EC2 chết giữa trận. Đảm bảo người chơi và matchmaker xử lý được.
+- Mở rộng test scale: dùng bot tạo nhiều trận, rồi kiểm tra scale out và scale in với nhiều người chơi hơn 4 tài khoản test.
+- Bắt đầu chuyển hạ tầng sang CloudFormation để dựng lại được từ template.
+- Cập nhật sơ đồ kiến trúc, sequence diagram và ước tính chi phí theo thiết kế nhiều trận/máy.
+- Cùng nhóm merge các branch Unity và phần đăng nhập mới, để client và server cùng một phiên bản.
+- Bắt đầu làm demo và báo cáo, dựa trên những gì đã chạy được lúc đó.
