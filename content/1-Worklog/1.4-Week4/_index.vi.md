@@ -1,59 +1,51 @@
 ---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-11-12
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 4
 
-### Mục tiêu tuần 4:
+- Tìm hiểu AWS có hạ tầng nào gần Việt Nam (Region, Local Zone, edge location).
+- Hiểu matchmaking hoạt động thế nào và vai trò mới của mình trong nhóm.
+- Tìm hiểu client web (WebGL) làm thay đổi gì trong thiết kế mạng.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc cần triển khai trong tuần này
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 9 | - Tìm hiểu AWS ở Việt Nam: không có Region đầy đủ, Local Zone ở Hà Nội (Region cha là Singapore), edge location của CloudFront <br> - Quyết định Local Zone chỉ là ý tưởng "cải tiến sau này" của project | 12/11/2026 | 12/11/2026 | <https://aws.amazon.com/about-aws/global-infrastructure/localzones/> |
+| 10 | - Đổi vai trò: bạn trong nhóm làm cơ chế game, mình tập trung hạ tầng AWS (matchmaking với Lambda + DynamoDB) <br> - Nhóm quyết định client là bản build Unity WebGL <br> - Tìm hiểu matchmaking: luồng dữ liệu, đầu vào/đầu ra giữa game và matchmaker, bản web thay đổi điều gì | 13/11/2026 | 13/11/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/> |
+| 11 | - Học WebSocket: ws&#58;// và wss&#58;//, vì sao trang HTTPS chặn ws&#58;// <br> - Chọn S3 static website (http) cho MVP | 14/11/2026 | 14/11/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html> |
 
+### Kết quả đạt được tuần 4
 
-### Kết quả đạt được tuần 4:
+- Hiểu AWS Region, Local Zone, edge location khác nhau thế nào và Việt Nam đang có gì.
+- Có vai trò rõ ràng trong nhóm: hạ tầng AWS, chủ yếu là matchmaking.
+- Hiểu ý tưởng matchmaking:
+  - Lambda là stateless, DynamoDB giữ trạng thái chung.
+  - Client hỏi API liên tục (poll) để biết khi nào có trận.
+  - Có thể chặn race condition bằng conditional write và TransactWriteItems.
+- Hiểu giới hạn của trình duyệt với game WebGL:
+  - Không có UDP, nên game dùng WebSocket trên TCP.
+  - Mixed content: trang HTTPS không mở được ws&#58;//.
+  - CORS, và nén Brotli chỉ dùng được qua HTTPS.
+- Chọn S3 static website (http) cho bản đầu tiên của web client.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Khó khăn và cách giải quyết
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+| Khó khăn | Cách giải quyết |
+| --- | --- |
+| Lúc đầu chưa hiểu ws&#58;//, wss&#58;// và HTTPS | Nhờ giải thích đơn giản có ví dụ, rồi ghi lại quy tắc: trang https → chỉ dùng wss |
+| Chuyển sang web client làm thay đổi thiết kế cũ (UDP, game Space) | Tìm hiểu lại luồng dữ liệu mới và liệt kê những gì cần đổi |
+| Nhóm chưa thống nhất phiên bản Unity | Ghi thành vấn đề mở cho buổi họp nhóm tiếp theo |
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Kế hoạch tuần tiếp theo
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Ôn Week 4 bằng bài test tình huống (Region, Local Zone và edge location, ws và wss, mixed content, vì sao Lambda cần DynamoDB để giữ trạng thái).
+- Xem repo game của bạn trong nhóm và liệt kê những gì cần để nối với matchmaking.
+- Vẽ thiết kế trước khi dựng: sequence diagram, data model, API contract.
+- Tạo các bảng DynamoDB đầu tiên và Lambda matchmaker.
+- Chọn Region cho project.
