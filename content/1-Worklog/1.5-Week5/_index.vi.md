@@ -1,59 +1,57 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-11-16
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 5
 
-### Mục tiêu tuần 5:
+- Xem game của bạn trong nhóm và lên kế hoạch nối với matchmaking.
+- Chọn tech stack và vẽ thiết kế trước khi dựng.
+- Dựng bản matchmaking thử đầu tiên trên AWS.
+- Chọn Region và tài khoản cho project.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc cần triển khai trong tuần này
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 12 | - Học các sơ đồ cần làm trước khi dựng (sequence, state, data model kèm access pattern, API contract) <br> - Xem repo game boxing của bạn trong nhóm: chưa có code mạng, phiên bản Unity khác Project Doc <br> - Học RDS (Multi-AZ và Read Replica), quyết định giữ DynamoDB <br> - Lên kế hoạch thay đổi thiết kế cho Cognito: JWT authorizer, sub làm ID người chơi, bảng Players, matchToken | 16/11/2026 | 16/11/2026 | <https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/> |
+| 13 | - Chọn tech stack: WebGL + WebSocket, Cognito + JWT, DynamoDB <br> - Viết API contract <br> - Vẽ 3 sequence diagram bằng Mermaid (tìm trận, vòng đời server, huỷ và lỗi) | 17/11/2026 | 17/11/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html> |
+| 14 | - Dựng bản matchmaking thử ở Sydney (tài khoản cũ): 3 bảng DynamoDB có GSI và TTL <br> - Tạo IAM role least privilege thay cho role mặc định có PowerUserAccess <br> - Tạo Lambda matchmaker (arm64, biến môi trường), test event → WAITING <br> - Học GSI và LSI, TTL, ARN, cold start | 19/11/2026 | 19/11/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html> <br> <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html> |
+| 15 | - Học ElastiCache (Redis) và quyết định không dùng <br> - Chuyển project sang Singapore trên tài khoản AWS mới <br> - Đọc luật chấm điểm FCAJ <br> - Cập nhật tài liệu project; sửa và test Lambda matchmaker (vé hết hạn, lastSeen), 9/9 test cục bộ đạt | 20/11/2026 | 20/11/2026 | <https://000061.awsstudygroup.com> <br> <https://hcm-rules.awsfcaj.com/scoring/workshop> |
+| 16 | - Đối chiếu tài liệu project với nguồn: sửa chi phí, ghi chú Free plan, CORS preflight | 21/11/2026 | 21/11/2026 | <https://aws.amazon.com/pricing/> |
 
+### Kết quả đạt được tuần 5
 
-### Kết quả đạt được tuần 5:
+- Chọn tech stack: Unity WebGL + WebSocket (TCP 7777), Cognito + JWT, API Gateway, Lambda, DynamoDB.
+- Viết API contract và 3 sequence diagram.
+- Dựng bản matchmaking thử đầu tiên:
+  - 3 bảng DynamoDB có GSI và TTL.
+  - Một IAM role least privilege cho Lambda.
+  - Lambda matchmaker trả về WAITING khi chạy test event.
+- Sửa matchmaker cho vé hết hạn và người chơi đã thoát. 9/9 test cục bộ đạt.
+- Đưa ra 2 quyết định thiết kế có lý do:
+  - DynamoDB, không RDS: dữ liệu nhỏ, có conditional write, gần $0 khi không dùng.
+  - Không ElastiCache: không cần và tốn tiền 24/7.
+- Chuyển project sang Singapore trên tài khoản mới, gần Việt Nam hơn.
+- Học được: GSI và LSI, TTL xoá trễ, ARN, Lambda cold start, RDS Multi-AZ và Read Replica, cache-aside.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Khó khăn và cách giải quyết
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+| Khó khăn | Cách giải quyết |
+| --- | --- |
+| Console báo "Missing the key serverId" dù đã gõ "serverID" | Tên thuộc tính DynamoDB phân biệt hoa thường. Dùng cùng một kiểu camelCase ở mọi nơi (serverId, matchId) |
+| Lambda console tạo role mặc định có PowerUserAccess (quyền quá rộng) | Tạo role mới chỉ có các action và ARN bảng mà Lambda cần |
+| Vé hết hạn vẫn còn trong bảng sau thời điểm TTL | TTL xoá trễ, nên code tự lọc thêm theo thời gian (ttl, lastSeen) |
+| Tài khoản cũ có giới hạn, chưa chắc dùng được Singapore | Tạo tài khoản mới và chuyển project sang Singapore |
+| State diagram, data model và API contract còn mới với mình | Học cách đọc từng loại, rồi viết cho project |
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Kế hoạch tuần tiếp theo
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Ôn Week 5 bằng bài test tình huống (lỗi quyền GSI, key phân biệt hoa thường, TTL trễ, PowerUserAccess và least privilege, vì sao không dùng ElastiCache).
+- Thiết lập tài khoản mới: MFA cho root, AWS Budgets, kiểm tra credit.
+- Dựng lại các bảng DynamoDB và Lambda matchmaker ở Singapore.
+- Tạo Cognito User Pool và API Gateway HTTP API có JWT authorizer, test bằng curl.
+- Tạo VPC và Security Group cho project.

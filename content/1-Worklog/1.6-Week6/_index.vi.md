@@ -1,58 +1,48 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 6
 
-### Mục tiêu tuần 6:
+- Dựng lại matchmaking ở Singapore trên tài khoản mới.
+- Thêm đăng nhập bằng Cognito và API có JWT authorizer.
+- Tạo VPC cho game server.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc cần triển khai trong tuần này
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 17 | - Học HTTP/WS và HTTPS/WSS (TLS chạy trên TCP, mixed content) <br> - Dựng lại các bảng mm-tickets, mm-servers, mm-matches và Lambda mm-matchmaker ở Singapore; test POST/GET/DELETE <br> - Tạo Cognito User Pool và user test p1, p2; lấy ID token bằng curl <br> - Tạo API Gateway HTTP API mm-api có JWT authorizer và throttling; test cả luồng bằng curl <br> - Tách các bước dựng khỏi tài liệu project thành một runbook riêng | 23/11/2026 | 23/11/2026 | <https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html> <br> <https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html> |
+| 18 | - Tạo VPC mm-vpc: 2 public subnet ở 2 AZ, Internet Gateway, route table <br> - Thêm S3 Gateway Endpoint (server tải build từ S3 mà không cần NAT) <br> - Tạo Security Group mm-gameserver-sg (chỉ mở TCP 7777) | 29/11/2026 | 29/11/2026 | <https://000003.awsfcaj.com> <br> <https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html> |
 
+### Kết quả đạt được tuần 6
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Matchmaking chạy ở Singapore: 3 bảng DynamoDB + Lambda mm-matchmaker, đã test trên console (WAITING → MATCHED).
+- Người chơi đăng nhập được bằng Cognito và nhận JWT. ID người chơi là sub.
+- API Gateway kiểm tra JWT và giới hạn số request:
+  - Không có token → 401.
+  - Có token: p1 WAITING, sau đó p2 MATCHED.
+  - Throttling 20/40 để chặn spam.
+- Tạo VPC của project với 2 AZ, S3 Gateway Endpoint (miễn phí, không cần NAT Gateway) và Security Group chỉ mở TCP 7777.
+- Hiểu HTTPS/WSS: https = http + TLS, wss = ws + TLS. Trang https chỉ mở được wss.
+- Học được: Cognito User Pool và Identity Pool, route, integration và authorizer của API Gateway, VPC endpoint và route table, test API bằng curl.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Khó khăn và cách giải quyết
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+| Khó khăn | Cách giải quyết |
+| --- | --- |
+| Mở nhầm Cognito Identity Pool | Học được khác biệt: User Pool = đăng nhập và JWT, Identity Pool = AWS credentials. Dùng User Pool |
+| CloudShell bị khoá trong lúc tài khoản mới đang được xác minh | Test bằng curl trong Git Bash trên máy cá nhân |
+| Dán lệnh vào Git Bash bị lỗi làm hỏng lệnh curl | Dán từng lệnh một, kiểm tra dấu nháy và chỗ xuống dòng |
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+### Kế hoạch tuần tiếp theo
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Ôn Week 6 bằng bài test tình huống (User Pool và Identity Pool, 401 và 429, S3 Gateway Endpoint không cần NAT, trang https với ws&#58;//).
+- Viết API cho game server (Lambda mm-server-api): register, heartbeat, result.
+- Lưu server key trong SSM Parameter Store.
+- Chạy Linux game server trên EC2 và chơi thử một trận.
+- Nối Unity client với matchmaking.

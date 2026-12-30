@@ -1,57 +1,53 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 7 Objectives
 
-### Week 7 Objectives:
+- Build the API that game servers use to talk to matchmaking.
+- Connect the Unity game with matchmaking and play a full match.
+- Host the web game with HTTPS and connect to game servers with WSS.
+- Run game servers on EC2 with a Launch Template and an Auto Scaling Group.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 19 | - Build Lambda mm-server-api: /server/register, /heartbeat, /result <br> - Store the server key in SSM Parameter Store (SecureString) <br> - Add table mm-players for wins/losses <br> - Test 14 cases locally, then with curl on AWS <br> - Team: Khang ran the Linux server and WebGL build on EC2 (his account) | 30/11/2026 | 30/11/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html> |
+| 20 | - Write Unity code to connect the game with matchmaking (branch feature/matchmaking) <br> - Fix ProtocolError when joining a match (MaxPacketQueueSize = 1024) <br> - Play a full match in Unity Editor + MPPM through matchmaking <br> - Compare 3 ways to host the web game and connect to servers (S3 website, CloudFront http, CloudFront https + wss) <br> - Lambda returns host; client uses wss&#58;//&lt;cloudfront&gt;/ws/&lt;host&gt; <br> - Test CloudFront Function routing with curl (101 Switching Protocols, on Quân's account) | 02/12/2026 | 02/12/2026 | <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/helper-functions-origin-modification.html> |
+| 21 | - Choose option 3 and build everything on my account <br> - Create IAM user baro-admin for daily work (no root) <br> - S3 private bucket + CloudFront (OAC) for the WebGL build; CloudFront Function mm-ws-router for /ws\* <br> - S3 bucket for server builds, EC2 role, EC2 with User Data + systemd <br> - Play p1 vs p2 through the web on EC2 with wss <br> - Write the threat list (cheating, direct connect, DDoS) and the scale formula <br> - Rotate the server key; create Launch Template + ASG (2 AZs), test ASG replacing a terminated instance | 04/12/2026 | 04/12/2026 | <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html> <br> <https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html> |
 
+### Week 7 Achievements
 
-### Week 7 Achievements:
+- Game servers can register, send heartbeats and report results. The key is in SSM, not in code.
+- Played a full match through matchmaking, first in Unity Editor, then through the web on EC2.
+- The web game runs on HTTPS (CloudFront + private S3). Players connect to servers with wss through a CloudFront Function, so many servers still work.
+- Moved all project resources into my account, so the real setup matches the architecture.
+- Daily login with an IAM user, not root.
+- Launch Template + ASG across 2 AZs work: when I terminated an instance, the ASG started a new one.
+- Decided the scale rule: always keep 1 free server (desired = ⌈(BUSY + BUFFER) / SLOTS⌉). Buffer 2 was too expensive (\~$47/month vs \~$24/month).
+- Learned: SSM SecureString, server-to-server auth with a shared key, DynamoDB transactions, CloudFront OAC, behaviors and Functions, edge locations, IMDSv2, systemd, Session Manager.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Difficulties and Solutions
 
-* Successfully created and configured an AWS Free Tier account.
+| Difficulty | Solution |
+| --- | --- |
+| A test server key showed in a screenshot | Rotated the key in SSM and updated the Lambda |
+| ProtocolError when players joined the match | Raised MaxPacketQueueSize to 1024 |
+| An https page cannot open ws&#58;//ip:7777, and ACM cannot be put on EC2 | End TLS at CloudFront, route /ws/&lt;host&gt; to the right EC2 with a CloudFront Function |
+| CloudFront needed account verification on the new account | Opened a case with AWS Support |
+| Unity server got Insecure connection not allowed when reading EC2 info | A bash script reads IMDSv2 and passes -serverId, -publicIp, -publicHost to Unity |
+| set -x in User Data printed the server key to a log | Removed set -x and rotated the key |
+| Old cache in CloudFront and the browser made tests fail | Invalidation /\* and test in an incognito tab |
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Next Week Plan
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Review Week 7 with a scenario-based test (why wss needs CloudFront, OAC vs public bucket, IMDSv2, ASG self-healing, buffer cost).
+- Build the Fleet Monitor (Lambda + EventBridge Scheduler): mark dead servers, set ASG desired capacity, scale-in protection.
+- Push custom metrics to CloudWatch and make a dashboard.
+- Test scale out and scale in with 4 players.
+- Make new servers start faster.

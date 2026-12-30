@@ -1,57 +1,48 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 6 Objectives
 
-### Week 6 Objectives:
+- Rebuild matchmaking in Singapore on the new account.
+- Add sign-in with Cognito and an API with a JWT authorizer.
+- Build the project VPC for the game servers.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 17 | - Learn HTTP/WS vs HTTPS/WSS (TLS on top of TCP, mixed content) <br> - Rebuild DynamoDB tables mm-tickets, mm-servers, mm-matches and Lambda mm-matchmaker in Singapore; test POST/GET/DELETE <br> - Create a Cognito User Pool and test users p1, p2; get ID tokens with curl <br> - Build API Gateway HTTP API mm-api with a JWT authorizer and throttling; test the full flow with curl <br> - Move the build steps from the project doc to a separate runbook | 23/11/2026 | 23/11/2026 | <https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html> <br> <https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html> |
+| 18 | - Build the project VPC mm-vpc: 2 public subnets in 2 AZs, Internet Gateway, route table <br> - Add an S3 Gateway Endpoint (servers download builds from S3 without NAT) <br> - Create Security Group mm-gameserver-sg (TCP 7777 only) | 29/11/2026 | 29/11/2026 | <https://000003.awsfcaj.com> <br> <https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html> |
 
+### Week 6 Achievements
 
-### Week 6 Achievements:
+- Matchmaking runs in Singapore: 3 DynamoDB tables + Lambda mm-matchmaker, tested on the console (WAITING → MATCHED).
+- Players can sign in with Cognito and get a JWT. The player ID is sub.
+- API Gateway checks the JWT and limits requests:
+  - No token → 401.
+  - With token: p1 WAITING, then p2 MATCHED.
+  - Throttling 20/40 to stop spam.
+- Built the project VPC with 2 AZs, an S3 Gateway Endpoint (free, no NAT Gateway) and a Security Group that only opens TCP 7777.
+- Understood HTTPS/WSS: https = http + TLS, wss = ws + TLS. An https page can only open wss.
+- Learned: Cognito User Pool vs Identity Pool, API Gateway routes, integrations and authorizers, VPC endpoints and route tables, testing APIs with curl.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Difficulties and Solutions
 
-* Successfully created and configured an AWS Free Tier account.
+| Difficulty | Solution |
+| --- | --- |
+| Opened Cognito Identity Pool by mistake | Learned the difference: User Pool = sign-in and JWT, Identity Pool = AWS credentials. Used User Pool |
+| CloudShell was blocked while the new account was being verified | Tested with curl in Git Bash on my PC |
+| Paste errors in Git Bash broke the curl commands | Pasted one command at a time and checked quotes and line breaks |
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Next Week Plan
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Review Week 6 with a scenario-based test (User Pool vs Identity Pool, 401 vs 429, S3 Gateway Endpoint without NAT, https page with ws&#58;//).
+- Build the game server API (Lambda mm-server-api): register, heartbeat, result.
+- Store the server key in SSM Parameter Store.
+- Run the Linux game server on EC2 and play a test match.
+- Connect the Unity client to matchmaking.

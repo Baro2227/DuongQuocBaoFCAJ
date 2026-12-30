@@ -1,57 +1,53 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-12-08
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 8 Objectives
 
-### Week 8 Objectives:
+- Build the Fleet Monitor (Lambda + EventBridge Scheduler) to mark dead servers and set the ASG desired capacity.
+- Push custom metrics to CloudWatch and make a dashboard.
+- Test scale out and scale in with 4 players.
+- Make new servers start faster with a warm pool.
+- Allow game server port 7777 only from CloudFront.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 22 | - Build Lambda mm-fleet-monitor (Node.js 22.x, arm64): mark servers DEAD after 45 seconds without heartbeat, set ASG desired capacity, turn on scale-in protection for busy servers, terminate dead instances <br> - Schedule it with EventBridge Scheduler (every 1 minute, no retry) <br> - Send custom metrics to CloudWatch (namespace Matchmaking) and make dashboard mm-demo <br> - Add warm pool (Stopped, min 1) and lifecycle hook mm-launch-hook, update User Data to report to the hook <br> - Test scale out and scale in with 4 players | 08/12/2026 | 08/12/2026 | <https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html> <br> <https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html> |
+| 23 | - Clean up after the 08/12 test: disable Scheduler, set desired 0, delete warm pool, delete test items in mm-servers and mm-tickets <br> - Write a clean-up order for each lab session | 09/12/2026 | 09/12/2026 | <https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-warm-pool.html> |
+| 24 | - Allow TCP 7777 only from the CloudFront origin-facing prefix list, then remove the 0.0.0.0/0 rule <br> - Add scale-in delay (300 seconds) and DynamoDB TTL on mm-servers <br> - Test scale in after the delay and check that a DEAD item gets a TTL | 11/12/2026 | 11/12/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html> <br> <https://docs.aws.amazon.com/vpc/latest/userguide/working-with-aws-managed-prefix-lists.html> |
 
+### Week 8 Achievements
 
-### Week 8 Achievements:
+- Built the Fleet Monitor. It runs every minute, marks a server DEAD after 45 seconds with no heartbeat, sets the ASG desired capacity, and terminates dead instances so the ASG replaces them.
+- A server that dies during a match sets the match to ABORTED with reason SERVER\_DEAD, and the players go back to the lobby.
+- Busy servers are protected from scale in. Free servers are not.
+- Warm pool and lifecycle hook: a new server is ready in about 17-22 seconds. The second pair of players joined after about 40 seconds instead of being cancelled.
+- Tested scale out from 1 to 3 with 4 players, then scale in back to 1. Two matches ran on 2 EC2 at the same time.
+- Sent custom metrics (FreeServers, BusyServers, WaitingPlayers, DesiredServers) to CloudWatch and made dashboard mm-demo.
+- Scale in only happens after 300 seconds of spare capacity. Tested: scale in at 325 seconds.
+- Port 7777 only accepts CloudFront. A direct request to the public IP times out, and the web game still works.
+- DEAD items are deleted by DynamoDB TTL (ttl = dead time + 1 hour).
+- Learned: warm pool and lifecycle hook, scale-in protection, scale-in delay against flapping, managed prefix list, DynamoDB TTL deletes late, and GSI is eventually consistent so I read the heartbeat with GetItem and ConsistentRead.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Difficulties and Solutions
 
-* Successfully created and configured an AWS Free Tier account.
+| Difficulty | Solution |
+| --- | --- |
+| I forgot to clean up after the 08/12 test. The Scheduler was still on, and one server ran for about 29 hours (about $0.9), plus 3 stopped servers in the warm pool | Found it on 09/12. Disabled the Scheduler, set desired 0, deleted the warm pool and test items. Wrote a clean-up order for each session |
+| Four players at once: the second pair waited 3 minutes and was cancelled | Added warm pool and lifecycle hook. Servers are ready in about 17-22 seconds |
+| Port 7777 was open to 0.0.0.0/0, so anyone could connect to the EC2 IP directly | Changed the source to the CloudFront origin-facing prefix list. Added the new rule first, then removed the old one |
+| DEAD items kept piling up in mm-servers | Turned on DynamoDB TTL on attribute ttl. DEAD items get ttl = dead time + 1 hour |
+| A server that was scaled in stayed FREE for about 1 minute, so it could still be matched | Not fixed yet. Planned: the server reports itself offline when it stops |
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Next Week Plan
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Review Week 8 with a scenario-based test (warm pool vs cold start, why scale-in protection is needed, scale-in delay, DynamoDB TTL is late, why SG uses the CloudFront prefix list).
+- Measure RAM and CPU of one Unity server process on t3.small.
+- Run 3 matches on 1 EC2 (SLOTS 3, BUFFER 2).
+- Start CloudFormation for the infrastructure.
