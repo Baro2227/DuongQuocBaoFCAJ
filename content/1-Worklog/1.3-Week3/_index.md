@@ -1,57 +1,46 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 3 Objectives
 
-### Week 3 Objectives:
+- Clean up the project doc and links for the team.
+- Prepare the Unity project and GitHub repo for team work.
+- Continue lab 000003 (Amazon VPC and Site-to-Site VPN).
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 7 | - Move the project timeline so Week 2 starts on 02/11 <br> - Make a list of AWS services for the project, with a Cloud Journey link for each <br> - Check which Cloud Journey pages open on the new domain (up to 000045 OK, from 000046 blocked) | 02/11/2026 | 02/11/2026 | <https://cloudjourney.awsfcaj.com> |
+| 8 | - Change all Cloud Journey links in the Project Doc to the new domain with Google Apps Script (60 links, 42 pages), check the PDF export <br> - Plan a new Unity 2D project and the repo structure (unity/, lambda/, bot/, infra/, docs/), .gitignore rules <br> - Try to connect the GitHub MCP server, learn to use a fine-grained Personal Access Token <br> - Go back to lab 000003, check the VPC dashboard (Sydney, no NAT Gateway, no Elastic IP, no running instance) | 03/11/2026 | 03/11/2026 | <https://000003.awsfcaj.com> |
 
+### Week 3 Achievements
 
-### Week 3 Achievements:
+- Updated the Project Doc: new timeline and 60 Cloud Journey links moved to the new domain with Apps Script. No old links left.
+- Planned a clean Unity 2D project and a team repo structure.
+- Learned Unity + Git setup for team work: .gitignore, .gitattributes, Force Text, Visible Meta Files, branch and PR workflow.
+- Learned that a stopped EC2 gets a new public IP when started again (no Elastic IP). The private IP stays the same.
+- Learned the NAT Gateway cost (about $0.06/hour plus Elastic IP) and that it must be deleted right after the lab.
+- Learned the difference between opt-in Regions and default Regions.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Difficulties and Solutions
 
-* Successfully created and configured an AWS Free Tier account.
+| Difficulty | Solution |
+| --- | --- |
+| I forgot to push my old Unity project to GitHub, so I lost it | Start a new Unity 2D project and push to GitHub from day one |
+| I did not remember what I had stopped in the lab last time | Write clean-up notes at the end of each lab session |
+| GitHub MCP server failed ("does not support dynamic client registration") | Use a fine-grained Personal Access Token instead |
+| The VPC dashboard showed "Unsupported" for Regions other than Sydney | Keep the lab in Sydney for now, check Region access later |
+| Lab 000003 not finished (paused at 4.2, before the NAT Gateway part) | Continue next week and clean up NAT Gateway and Elastic IP in the same session |
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Next Week Plan
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Review Week 3 with a scenario-based test (public IP after stop/start, NAT Gateway cost, opt-in Regions, VPC basics).
+- Build a VPC + Security Group and run 1 game server on 1 EC2.
+- Set up an AWS Budget.
+- Continue lab 000003 from step 4.2.
