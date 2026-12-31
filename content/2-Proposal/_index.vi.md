@@ -10,16 +10,17 @@ pre: " <b> 2. </b> "
 
 ## 1. Vấn đề cần giải quyết
 
-### 1.1 Bối cảnh
+### 1.1 Tổng quan
 
-Một game nhiều người chơi theo thời gian thực cần server luôn hoạt động để chạy trận và quyết định kết quả. Các studio lớn có đội hạ tầng riêng. Còn nhóm nhỏ thường phải mua hoặc thuê vài server vật lý rồi tự quản lý bằng tay, trong khi kinh phí ít và chưa có nhiều kinh nghiệm.
+Vài năm gần đây, công nghệ, game engine và công cụ phát triển đã dễ tiếp cận hơn với mọi người. Nhiều cá nhân và studio nhỏ có thể tự làm và phát hành game. Tuy nhiên, làm game online có thêm nhiều thách thức ngoài phần gameplay.
 
-### 1.2 Các vấn đề cốt lõi
+### 1.2 Các thách thức chính
 
-- **P1. Chi phí đầu tư và bảo trì phần cứng cao:** Nhóm phải trả tiền server từ khi game chưa có người chơi. Sau đó còn tiền điện, làm mát, sửa chữa và thay linh kiện. Chi phí vẫn giữ nguyên kể cả khi không có ai chơi.
-- **P2. Cấu hình server phức tạp:** Với mỗi server, phải có người cài hệ điều hành, chép bản build game, mở đúng port và chạy các process của game. Việc này mất thời gian, và một lỗi nhỏ có thể làm một server chạy khác các server còn lại.
-- **P3. Rủi ro bảo mật:** Nhóm phải tự bảo vệ mật khẩu người chơi, khoá bí mật và dữ liệu game. Nếu dữ liệu không được mã hoá, người khác có thể đọc được khi lưu trữ hoặc khi truyền đi. Nếu người chơi kết nối thẳng tới server, địa chỉ IP của server cũng dễ bị lộ và bị tấn công.
-- **P4. Không có đảm bảo khi database hoặc server hỏng:** Nếu database duy nhất bị hỏng mà không có bản sao, dữ liệu có thể mất. Nếu game server ngừng chạy, các trận trên đó cũng dừng. Phải có người tìm lỗi và sửa bằng tay, trong lúc đó người chơi mới vẫn có thể bị đưa vào server đã hỏng.
+- **P1. Chi phí đầu tư phần cứng cao:** Với một game boxing online đơn giản, việc tân trang lại tủ server cũ và các thiết bị khác có thể tốn từ $500 đến $1000. Mức này không phù hợp với người làm game có kinh phí hẹp.
+- **P2. Chi phí bảo trì:** Sau khi lắp phần cứng, việc vận hành và bảo trì server có thể tốn từ $100 đến $300 mỗi tháng, chưa tính chi phí khôi phục khi có sự cố.
+- **P3. Cấu hình server phức tạp:** Để người chơi có trải nghiệm liền mạch, người làm game phải dựng các hệ thống tự động cho việc ghép trận, định tuyến, đồng bộ và co giãn server theo lượng truy cập thực tế.
+- **P4. Rủi ro bảo mật:** Nếu xác thực, phân quyền và bảo vệ dữ liệu không được cấu hình đúng, dữ liệu có thể bị lộ.
+- **P5. Không có đảm bảo khi server hỏng:** Khi tự đặt server, mất điện hoặc cháy có thể làm game ngừng hoạt động. Nếu không có bản sao lưu, dữ liệu có thể mất.
 
 ### 1.3 Mục tiêu
 
@@ -43,10 +44,11 @@ Nhóm xây dựng hệ thống ghép trận và tự co giãn trên AWS cho mộ
 
 | Vấn đề | Giải pháp của nhóm | Dịch vụ AWS chính |
 | --- | --- | --- |
-| P1. Chi phí đầu tư và bảo trì phần cứng cao | Không phải mua hay sửa phần cứng. Nhóm trả tiền theo số giờ server chạy, và 3 trận dùng chung một máy. AWS Budgets gửi cảnh báo khi chi phí tăng cao. | EC2, Lambda, DynamoDB on-demand, AWS Budgets |
-| P2. Cấu hình server phức tạp | Mọi game server được tạo từ cùng một Launch Template. Máy mới tự tải bản build game, đọc cấu hình và chạy 3 process server, nên không ai phải cài đặt bằng tay. | EC2 Launch Template, EC2 Auto Scaling, S3, Parameter Store |
-| P3. Rủi ro bảo mật | Cognito quản lý mật khẩu, nên game không bao giờ thấy mật khẩu. Dữ liệu trong DynamoDB và S3 được mã hoá khi lưu trữ, server key là SecureString trong Parameter Store. Người chơi kết nối bằng HTTPS và WSS, game server chỉ nhận kết nối từ CloudFront. | Cognito, API Gateway, CloudFront, DynamoDB, S3, Parameter Store, IAM, Shield Standard |
-| P4. Không có đảm bảo khi database hoặc server hỏng | DynamoDB giữ các bản sao dữ liệu ở 3 Availability Zone. Mỗi game server gửi heartbeat 10 giây một lần. Slot im lặng quá 45 giây sẽ không nhận trận mới, và máy lỗi được thay. | DynamoDB, EC2 Auto Scaling, Lambda, EventBridge Scheduler, CloudWatch |
+| P1. Chi phí đầu tư phần cứng cao | Không phải mua phần cứng. Nhóm tạo server trên Amazon EC2 khi cần, và 3 trận dùng chung một máy. | EC2, EC2 Auto Scaling, Lambda |
+| P2. Chi phí bảo trì | AWS lo việc sửa và thay phần cứng. Nhóm trả tiền theo số giờ server chạy, khoảng $34.11 mỗi tháng cho kịch bản Demo. AWS Budgets theo dõi chi phí tháng và gửi cảnh báo. | EC2, Lambda, DynamoDB on-demand, AWS Budgets |
+| P3. Cấu hình server phức tạp | Lambda ghép người chơi, CloudFront Function định tuyến từng kết nối, và Fleet Monitor đặt số máy. Mọi game server được tạo từ cùng một Launch Template và tự chạy 3 process server, nên không ai phải cài đặt bằng tay. | Lambda, CloudFront, EC2 Launch Template, EC2 Auto Scaling, EventBridge Scheduler, S3 |
+| P4. Rủi ro bảo mật | Cognito quản lý mật khẩu, nên game không bao giờ thấy mật khẩu. Dữ liệu trong DynamoDB và S3 được mã hoá khi lưu trữ, server key là SecureString trong Parameter Store. Người chơi kết nối bằng HTTPS và WSS, game server chỉ nhận kết nối từ CloudFront. | Cognito, API Gateway, CloudFront, DynamoDB, S3, Parameter Store, IAM, Shield Standard |
+| P5. Không có đảm bảo khi server hỏng | DynamoDB giữ các bản sao dữ liệu ở 3 Availability Zone. Mỗi game server gửi heartbeat 10 giây một lần. Slot im lặng quá 45 giây sẽ không nhận trận mới, và máy lỗi được thay. | DynamoDB, EC2 Auto Scaling, Lambda, EventBridge Scheduler, CloudWatch |
 
 ### 2.3 Chức năng chính
 
