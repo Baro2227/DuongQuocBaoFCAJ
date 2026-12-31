@@ -40,7 +40,7 @@ FCAJ Community Day có 6 bài chia sẻ ngắn trong một buổi sáng. Một s
 
 **4. Lambda Web Functions.** Trước tiên diễn giả nêu các vấn đề của Lambda function thông thường: cold start khi nhiều request tới cùng lúc, phải có adapter để đọc event, và vẫn tốn tiền trong lúc chỉ ngồi chờ database. Web Functions nhận HTTP trực tiếp, phục vụ nhiều request trong một môi trường và tính tiền theo thời gian CPU hoạt động. Phần demo là một trang web trắc nghiệm tính cách.
 
-**5. Amazon SQS.** Hàng đợi giúp service đầu tiên chạy tiếp mà không phải chờ service thứ hai. Kết hợp với Amazon SNS, một message có thể tới nhiều hàng đợi. Một bạn khán giả hỏi câu khó: làm sao để khách không bị thanh toán hai lần, nếu bên nhận gặp lỗi trước khi xoá message? Trên sân khấu chưa có câu trả lời đầy đủ. Câu hỏi này làm em xem lại cách project của mình xử lý request bị lặp.
+**5. Amazon SQS.** Hàng đợi giúp service đầu tiên chạy tiếp mà không phải chờ service thứ hai. Kết hợp với Amazon SNS, một message có thể tới nhiều hàng đợi. Một bạn khán giả hỏi câu khó: làm sao để khách không bị thanh toán hai lần, nếu bên nhận gặp lỗi trước khi xoá message? Trên sân khấu chưa có câu trả lời đầy đủ.
 
 **6. Open source.** Bắt đầu với các issue có nhãn "good first issue". Sau đó đừng ngồi chờ issue. Diễn giả đọc trang "What's New" của AWS mỗi ngày và cố gắng là người đầu tiên thêm version mới vào AWS CDK.
 

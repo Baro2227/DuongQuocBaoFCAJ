@@ -11,6 +11,9 @@ pre: " <b> 5.4.4. </b> "
 1. Tạo hai bucket S3. Giữ **Block Public Access** bật cho cả hai, và bật versioning.
    - `mm-web-baro`: bản build WebGL (`index.html`, `auth.js`, `Build/`, `TemplateData/`)
    - `mm-builds-baro`: bản build server `Server.zip`
+
+   ![Hai bucket trong S3 console](/images/5-Workshop/s3-buckets.png)
+
 2. Build client WebGL với Gzip và bật **Decompression Fallback**. Sau đó upload lên `mm-web-baro`.
 3. Tạo CloudFront distribution `mm-web` với origin `mm-web-baro`. Dùng **Origin Access Control (OAC)** và chép bucket policy mà CloudFront đưa ra vào bucket. Đặt default root object là `index.html`, và viewer protocol policy là **Redirect HTTP to HTTPS**.
 

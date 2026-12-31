@@ -40,7 +40,7 @@ FCAJ Community Day had 6 short talks in one morning. Some talks were about AWS s
 
 **4. Lambda Web Functions.** The speaker first explained the problems of normal Lambda functions: cold starts when many requests come together, an adapter to read the event, and paying while the function only waits for the database. Web Functions handle HTTP directly, serve many requests in one environment and charge for active CPU time. The demo was a personality test website.
 
-**5. Amazon SQS.** A queue lets the first service continue without waiting for the second one. With Amazon SNS, one message can go to many queues. Someone in the audience asked a hard question: how can we stop a customer from paying twice if the consumer fails before it deletes the message? There was no full answer on stage. It made me check how my own project handles a repeated request.
+**5. Amazon SQS.** A queue lets the first service continue without waiting for the second one. With Amazon SNS, one message can go to many queues. Someone in the audience asked a hard question: how can we stop a customer from paying twice if the consumer fails before it deletes the message? There was no full answer on stage.
 
 **6. Open source.** Start with issues that have the label "good first issue". After that, do not wait for issues. The speaker read the AWS "What's New" page every day and tried to be the first to add new versions to AWS CDK.
 
