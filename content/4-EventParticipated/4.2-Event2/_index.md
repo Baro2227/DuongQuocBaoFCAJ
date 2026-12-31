@@ -21,34 +21,39 @@ FCAJ Community Day had 6 short talks in one morning. Some talks were about AWS s
 
 ### Sessions and speakers
 
-| Time | Session | Speaker |
+| No. | Session | Speaker |
 | --- | --- | --- |
-| 9:00 | Lessons Learned from Building Software Factories | Henry Duc Bui (CloudThinker) |
-| 9:30 | Education: where to start with AWS | Tuan Tran (FCAJ) |
-| 10:00 | AWS Lambda Web Functions: Rethinking Serverless Web Architecture | Thinh Nguyen (STYL Solutions) |
-| 10:30 | Amazon SQS: Building Asynchronous Systems | Dao Luong (FCAJ) |
-| 11:00 | My 3-Month AWS Internship Journey | Khang Duong (FCAJ) |
-| 11:30 | Start & Maintain Consistency with Open Source Contributing | Hung Tran (NAB) |
+| 1 | Education: where to start with AWS | Tuan Tran (FCAJ) |
+| 2 | Lessons Learned from Building Software Factories | Henry Duc Bui (CloudThinker) |
+| 3 | My 3-Month AWS Internship Journey | Khang Duong (FCAJ) |
+| 4 | AWS Lambda Web Functions: Rethinking Serverless Web Architecture | Thinh Nguyen (STYL Solutions) |
+| 5 | Amazon SQS: Building Asynchronous Systems | Dao Luong (FCAJ) |
+| 6 | Start & Maintain Consistency with Open Source Contributing | Hung Tran (NAB) |
 
-### Main points
+### What I learned
 
-**1. Software factories.** A team can use AI in many steps of software development. The team still needs checks and numbers to know if the process is good.
+**1. Where to start with AWS.** The speaker gave a clear path: learn the theory on AWS Skill Builder, do the labs on AWS Study Group, write down the errors, build a small project, then share an article on AWS Builder Center. AWS Cloud Quest is a 3D game to learn by playing.
 
-**2. Where to start with AWS.** Each learning site has a different use. AWS Skill Builder has courses, AWS Study Group has step-by-step labs, and AWS Builder Center has articles from the community.
+**2. Software factories.** When a team has enough AI tools, the new limit is the people, because one person cannot control many agents at the same time. In this team, AI agents review most of the merge requests. To trust the result, the agent has to run end-to-end tests and show before and after screenshots or a video.
 
-**3. Lambda Web Functions.** A function can work like a normal web server and handle many requests at the same time in one environment. The billing follows the active CPU time. The first request can be slower because of the cold start.
+**3. Internship journey.** The project was an online card game on serverless services. If 1,000 matches end at the same time, writing all results to the database at once can overload it. The team put Amazon SQS in the middle, and a Lambda function saves the results little by little. The speaker also shared some mistakes. The queue was called too often and created more than 800,000 requests, so the team moved the turn timer to Amazon EventBridge. All functions used one IAM role at first, and secret keys were saved in the environment variables.
 
-**4. Amazon SQS.** A queue stands between two parts of a system. The first part sends a message and does not wait. The second part processes it later. A Standard queue is fast but can change the order or send a message twice. A FIFO queue keeps the order.
+**4. Lambda Web Functions.** The speaker first explained the problems of normal Lambda functions: cold starts when many requests come together, an adapter to read the event, and paying while the function only waits for the database. Web Functions handle HTTP directly, serve many requests in one environment and charge for active CPU time. The demo was a personality test website.
 
-**5. Internship journey.** The project in this talk was an online card game on serverless services. It is close to our topic, because it is also a multiplayer game on AWS.
+**5. Amazon SQS.** A queue lets the first service continue without waiting for the second one. With Amazon SNS, one message can go to many queues. Someone in the audience asked a hard question: how can we stop a customer from paying twice if the consumer fails before it deletes the message? There was no full answer on stage. It made me check how my own project handles a repeated request.
 
-**6. Open source.** A new contributor can start with a small and clear issue, then continue with small changes.
+**6. Open source.** Start with issues that have the label "good first issue". After that, do not wait for issues. The speaker read the AWS "What's New" page every day and tried to be the first to add new versions to AWS CDK.
 
 ### How it relates to my project
 
 | Idea from the event | In our matchmaking project |
 | --- | --- |
-| Lambda has no server to manage | 3 Lambda functions handle matchmaking, the server API and scaling |
-| A long connection needs another choice | Each match keeps a WebSocket connection to one server, so the game servers run on Amazon EC2 |
-| A queue separates two parts | The waiting players are tickets in a DynamoDB table. We did not use SQS, because the matchmaker has to find, cancel and pair tickets in one transaction |
-| The same request can arrive twice | If a server sends a match result again, `mm-server-api` answers "Already finished" and does not count it twice |
+| Simple requests use HTTP, real-time play uses WebSocket (session 3) | Matchmaking uses an HTTP API. The match uses a WebSocket connection to the game server |
+| One role for each function, no secret in the code (session 3) | Each Lambda function has its own IAM role, and the server key is a SecureString in Parameter Store |
+| Do not pay for waiting time (session 4) | 3 Lambda functions run only when they are needed. The game servers need a long connection, so they run on Amazon EC2 |
+| A queue separates two parts (session 5) | The waiting players are tickets in a DynamoDB table. We did not use SQS, because the matchmaker has to find, cancel and pair tickets in one transaction |
+| The same message can arrive twice (session 5) | If a server sends a match result again, `mm-server-api` answers "Already finished" and does not count it twice |
+
+### Photos
+
+![Check-in photo during the open source session](/images/4-Event/event2-checkin.jpg)

@@ -52,8 +52,6 @@ This was a meet up for the First Cloud AI Journey community. Engineers and tech 
 
 ### Photos
 
-![Check-in photo at the event](/images/4-Event/event1-checkin.jpg)
-
 ![Group photo at the AWS office](/images/4-Event/event1-group.jpg)
 
-![In the meeting room](/images/4-Event/event1-seats.jpg)
+![Check-in photo in the meeting room](/images/4-Event/event1-seats.jpg)

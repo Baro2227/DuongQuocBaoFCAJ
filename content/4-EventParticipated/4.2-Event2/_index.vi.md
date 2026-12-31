@@ -21,34 +21,39 @@ FCAJ Community Day có 6 bài chia sẻ ngắn trong một buổi sáng. Một s
 
 ### Nội dung và diễn giả
 
-| Giờ | Phần trình bày | Diễn giả |
+| STT | Phần trình bày | Diễn giả |
 | --- | --- | --- |
-| 9:00 | Lessons Learned from Building Software Factories | Henry Duc Bui (CloudThinker) |
-| 9:30 | Education: bắt đầu với AWS từ đâu | Tuan Tran (FCAJ) |
-| 10:00 | AWS Lambda Web Functions: Rethinking Serverless Web Architecture | Thinh Nguyen (STYL Solutions) |
-| 10:30 | Amazon SQS: Building Asynchronous Systems | Dao Luong (FCAJ) |
-| 11:00 | My 3-Month AWS Internship Journey | Khang Duong (FCAJ) |
-| 11:30 | Start & Maintain Consistency with Open Source Contributing | Hung Tran (NAB) |
+| 1 | Education: bắt đầu với AWS từ đâu | Tuan Tran (FCAJ) |
+| 2 | Lessons Learned from Building Software Factories | Henry Duc Bui (CloudThinker) |
+| 3 | My 3-Month AWS Internship Journey | Khang Duong (FCAJ) |
+| 4 | AWS Lambda Web Functions: Rethinking Serverless Web Architecture | Thinh Nguyen (STYL Solutions) |
+| 5 | Amazon SQS: Building Asynchronous Systems | Dao Luong (FCAJ) |
+| 6 | Start & Maintain Consistency with Open Source Contributing | Hung Tran (NAB) |
 
-### Ý chính
+### Điều em học được
 
-**1. Software factory.** Một nhóm có thể dùng AI ở nhiều bước khi làm phần mềm. Nhóm vẫn cần các bước kiểm tra và số liệu để biết quy trình có tốt hay không.
+**1. Bắt đầu với AWS từ đâu.** Diễn giả đưa ra một lộ trình rõ ràng: học lý thuyết trên AWS Skill Builder, làm lab trên AWS Study Group, ghi lại lỗi đã gặp, làm một project nhỏ, rồi viết bài chia sẻ trên AWS Builder Center. AWS Cloud Quest là một game 3D để vừa chơi vừa học.
 
-**2. Bắt đầu với AWS từ đâu.** Mỗi trang học có một công dụng riêng. AWS Skill Builder có khoá học, AWS Study Group có lab từng bước, còn AWS Builder Center có bài viết của cộng đồng.
+**2. Software factory.** Khi nhóm đã có đủ công cụ AI, giới hạn mới là con người, vì một người không điều khiển được nhiều agent cùng lúc. Ở nhóm này, AI agent review phần lớn merge request. Để tin được kết quả, agent phải chạy end-to-end test và đưa ảnh trước, sau hoặc video.
 
-**3. Lambda Web Functions.** Một function có thể chạy như web server bình thường và xử lý nhiều request cùng lúc trong một môi trường. Tiền được tính theo thời gian CPU hoạt động. Request đầu tiên có thể chậm hơn vì cold start.
+**3. Hành trình thực tập.** Project là một game thẻ bài online chạy bằng dịch vụ serverless. Nếu 1.000 trận kết thúc cùng lúc, ghi hết kết quả vào database một lượt có thể làm nó quá tải. Nhóm đặt Amazon SQS ở giữa, rồi một Lambda function lưu kết quả từ từ. Diễn giả cũng kể vài lỗi đã gặp. Hàng đợi bị gọi quá thường xuyên, tạo ra hơn 800.000 request, nên nhóm chuyển phần đếm giờ lượt chơi sang Amazon EventBridge. Lúc đầu mọi function dùng chung một IAM role, và secret key được lưu trong biến môi trường.
 
-**4. Amazon SQS.** Hàng đợi đứng giữa hai phần của hệ thống. Phần đầu gửi message rồi không phải chờ. Phần sau xử lý message đó sau. Standard queue nhanh nhưng có thể đổi thứ tự hoặc gửi một message hai lần. FIFO queue giữ đúng thứ tự.
+**4. Lambda Web Functions.** Trước tiên diễn giả nêu các vấn đề của Lambda function thông thường: cold start khi nhiều request tới cùng lúc, phải có adapter để đọc event, và vẫn tốn tiền trong lúc chỉ ngồi chờ database. Web Functions nhận HTTP trực tiếp, phục vụ nhiều request trong một môi trường và tính tiền theo thời gian CPU hoạt động. Phần demo là một trang web trắc nghiệm tính cách.
 
-**5. Hành trình thực tập.** Project trong bài này là một game thẻ bài online chạy bằng dịch vụ serverless. Nó gần với đề tài của nhóm em, vì cũng là game nhiều người chơi trên AWS.
+**5. Amazon SQS.** Hàng đợi giúp service đầu tiên chạy tiếp mà không phải chờ service thứ hai. Kết hợp với Amazon SNS, một message có thể tới nhiều hàng đợi. Một bạn khán giả hỏi câu khó: làm sao để khách không bị thanh toán hai lần, nếu bên nhận gặp lỗi trước khi xoá message? Trên sân khấu chưa có câu trả lời đầy đủ. Câu hỏi này làm em xem lại cách project của mình xử lý request bị lặp.
 
-**6. Open source.** Người mới có thể bắt đầu bằng một issue nhỏ và rõ ràng, sau đó tiếp tục với các thay đổi nhỏ.
+**6. Open source.** Bắt đầu với các issue có nhãn "good first issue". Sau đó đừng ngồi chờ issue. Diễn giả đọc trang "What's New" của AWS mỗi ngày và cố gắng là người đầu tiên thêm version mới vào AWS CDK.
 
 ### Liên hệ với project của em
 
 | Ý từ sự kiện | Trong project matchmaking của nhóm |
 | --- | --- |
-| Lambda không cần quản lý server | 3 Lambda function lo phần ghép trận, API cho server và co giãn |
-| Kết nối dài cần lựa chọn khác | Mỗi trận giữ kết nối WebSocket tới một server, nên game server chạy trên Amazon EC2 |
-| Hàng đợi tách hai phần của hệ thống | Người đang chờ là các vé trong một bảng DynamoDB. Nhóm không dùng SQS, vì matchmaker phải tìm, huỷ và ghép vé trong một transaction |
-| Một request có thể tới hai lần | Nếu server gửi lại kết quả trận, `mm-server-api` trả lời "Already finished" và không tính hai lần |
+| Request đơn giản dùng HTTP, chơi thời gian thực dùng WebSocket (phần 3) | Phần ghép trận dùng HTTP API. Trận đấu dùng kết nối WebSocket tới game server |
+| Mỗi function một role, không để secret trong code (phần 3) | Mỗi Lambda function có IAM role riêng, server key là SecureString trong Parameter Store |
+| Không trả tiền cho thời gian chờ (phần 4) | 3 Lambda function chỉ chạy khi cần. Game server cần giữ kết nối lâu nên chạy trên Amazon EC2 |
+| Hàng đợi tách hai phần của hệ thống (phần 5) | Người đang chờ là các vé trong một bảng DynamoDB. Nhóm không dùng SQS, vì matchmaker phải tìm, huỷ và ghép vé trong một transaction |
+| Một message có thể tới hai lần (phần 5) | Nếu server gửi lại kết quả trận, `mm-server-api` trả lời "Already finished" và không tính hai lần |
+
+### Hình ảnh
+
+![Ảnh check-in trong phần chia sẻ về open source](/images/4-Event/event2-checkin.jpg)

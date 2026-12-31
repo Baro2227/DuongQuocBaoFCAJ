@@ -52,8 +52,6 @@ pre: " <b> 4.1. </b> "
 
 ### Hình ảnh
 
-![Ảnh check-in tại sự kiện](/images/4-Event/event1-checkin.jpg)
-
 ![Ảnh nhóm tại văn phòng AWS](/images/4-Event/event1-group.jpg)
 
-![Trong phòng họp](/images/4-Event/event1-seats.jpg)
+![Ảnh check-in trong phòng họp](/images/4-Event/event1-seats.jpg)
