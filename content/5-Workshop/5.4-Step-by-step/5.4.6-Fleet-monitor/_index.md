@@ -156,3 +156,5 @@ Create the dashboard `mm-demo` with the metrics in the namespace `Matchmaking`: 
 Set the log retention of the 3 functions to 7 days.
 
 **Check:** the log of `mm-fleet-monitor` has one `FLEET_TICK` line every minute. When nobody plays, `wanted` is 1.
+
+![One FLEET_TICK log line](/images/5-Workshop/fleet-monitor-log.png)

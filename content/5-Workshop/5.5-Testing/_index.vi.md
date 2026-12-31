@@ -46,7 +46,13 @@ Các sự kiện hay dùng: `SCALE_OUT`, `SCALE_IN_PENDING`, `SCALE_IN`, `SERVER
 
 ### Metric
 
-Dashboard `mm-demo` cho thấy số slot trống, slot bận, số người chờ và số máy. Khi test, `BusyServers` tăng trước, `DesiredServers` tăng theo ở lần kiểm tra kế tiếp (mỗi phút một lần).
+Dashboard `mm-demo` cho thấy số slot trống, slot bận, số người chờ và số máy. Nhóm chơi 3 trận cùng lúc ngày 31/12/2026:
+
+![Dashboard trong lúc test](/images/5-Workshop/dashboard.png)
+
+- **14:41:** `BusyServers` là 3, `FreeServers` là 0. Fleet Monitor cần (3 + 2) / 3, làm tròn lên thành 2 máy, nên `DesiredServers` tăng từ 1 lên 2 ngay trong lần kiểm tra đó.
+- **14:42:** máy thứ 2 đã InService. Có 6 slot và tất cả đều trống vì các trận đã xong.
+- Máy dư chỉ bị bớt sau 5 phút dư liên tục.
 
 ### Cảnh báo
 

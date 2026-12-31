@@ -156,3 +156,5 @@ Tạo dashboard `mm-demo` với các metric trong namespace `Matchmaking`: `Free
 Đặt log retention của 3 hàm là 7 ngày.
 
 **Kiểm tra:** log của `mm-fleet-monitor` có một dòng `FLEET_TICK` mỗi phút. Khi không ai chơi, `wanted` là 1.
+
+![Một dòng log FLEET_TICK](/images/5-Workshop/fleet-monitor-log.png)

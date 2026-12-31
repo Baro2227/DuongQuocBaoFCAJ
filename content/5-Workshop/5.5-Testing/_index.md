@@ -46,7 +46,13 @@ Useful events: `SCALE_OUT`, `SCALE_IN_PENDING`, `SCALE_IN`, `SERVER_DEAD`, `MATC
 
 ### Metrics
 
-The dashboard `mm-demo` shows free slots, busy slots, waiting players and the number of instances. During a test, `BusyServers` goes up first, and `DesiredServers` follows at the next one-minute check.
+The dashboard `mm-demo` shows free slots, busy slots, waiting players and the number of instances. We played 3 matches at the same time on 31/12/2026:
+
+![Dashboard during the test](/images/5-Workshop/dashboard.png)
+
+- **14:41:** `BusyServers` is 3 and `FreeServers` is 0. The Fleet Monitor needs (3 + 2) / 3, rounded up to 2 instances, so `DesiredServers` goes from 1 to 2 in the same check.
+- **14:42:** the second instance is InService. There are 6 slots, and all of them are free because the matches are over.
+- The extra instance is removed only after 5 minutes of extra capacity.
 
 ### Alerts
 
