@@ -13,6 +13,9 @@ pre: " <b> 5.4.4. </b> "
    - `mm-builds-baro`: bản build server `Server.zip`
 2. Build client WebGL với Gzip và bật **Decompression Fallback**. Sau đó upload lên `mm-web-baro`.
 3. Tạo CloudFront distribution `mm-web` với origin `mm-web-baro`. Dùng **Origin Access Control (OAC)** và chép bucket policy mà CloudFront đưa ra vào bucket. Đặt default root object là `index.html`.
+
+   ![Block Public Access đang bật cho bucket web](/images/5-Workshop/s3-block-public-access.png)
+
 4. Quay lại bước 5 và 6. Thêm domain CloudFront vào callback URL của Cognito và vào cấu hình CORS của API.
 
 **Kiểm tra:** `https://<cloudfront-domain>` mở trang đăng nhập Cognito, rồi vào game. Mở thẳng URL của object trong S3 thì bị Access Denied.
@@ -59,6 +62,8 @@ function handler(event) {
 3. Thêm behavior `/ws*` với origin này. Tắt cache và gắn function vào **Viewer request**.
 
 Function chỉ nhận tên máy EC2 trong Region của nhóm và port 7777-7779. Mọi request khác nhận 403.
+
+![CloudFront Function đã được publish](/images/5-Workshop/cloudfront-function.png)
 
 **Kiểm tra:** trên trình duyệt, mở **Developer tools > Network > WS** khi đang trong trận. Kết nối tới `wss://<cloudfront-domain>/ws/<host>/<port>` có status **101**.
 

@@ -111,8 +111,48 @@ Với công thức này, 0-1 trận cần 1 máy, 2-4 trận cần 2 máy, 5-7 t
 
 Tạo schedule `mm-fleet-monitor-every-minute`: rate **1 minute**, flexible time window **Off**, target `mm-fleet-monitor`, input `{}`, retry **0**. Không cần retry, vì một phút sau hàm sẽ chạy lại.
 
+![Schedule đang bật](/images/5-Workshop/eventbridge-schedule.png)
+
 **D. CloudWatch dashboard - để nhìn hệ thống khi demo**
 
-Tạo dashboard `mm-demo` với các metric trong namespace `Matchmaking`: `FreeServers`, `BusyServers`, `WaitingPlayers`, `DesiredServers` và `InServiceInstances`. Dùng statistic **Maximum** và period **1 minute**. Đặt log retention của 3 hàm là 7 ngày.
+Tạo dashboard `mm-demo` với các metric trong namespace `Matchmaking`: `FreeServers`, `BusyServers`, `WaitingPlayers`, `DesiredServers` và `InServiceInstances`. Dùng statistic **Maximum** và period **1 minute**. Có thể tạo biểu đồ bằng tay, hoặc mở **Actions > View/edit source** rồi dán code này:
+
+```json
+{
+  "widgets": [
+    {
+      "type": "metric", "x": 0, "y": 0, "width": 12, "height": 7,
+      "properties": {
+        "title": "Game server slots",
+        "region": "ap-southeast-1",
+        "view": "timeSeries", "stacked": false,
+        "stat": "Maximum", "period": 60,
+        "metrics": [
+          ["Matchmaking", "FreeServers"],
+          ["Matchmaking", "BusyServers"]
+        ],
+        "yAxis": { "left": { "min": 0 } }
+      }
+    },
+    {
+      "type": "metric", "x": 12, "y": 0, "width": 12, "height": 7,
+      "properties": {
+        "title": "Waiting players and instances",
+        "region": "ap-southeast-1",
+        "view": "timeSeries", "stacked": false,
+        "stat": "Maximum", "period": 60,
+        "metrics": [
+          ["Matchmaking", "WaitingPlayers"],
+          ["Matchmaking", "DesiredServers"],
+          ["Matchmaking", "InServiceInstances"]
+        ],
+        "yAxis": { "left": { "min": 0 } }
+      }
+    }
+  ]
+}
+```
+
+Đặt log retention của 3 hàm là 7 ngày.
 
 **Kiểm tra:** log của `mm-fleet-monitor` có một dòng `FLEET_TICK` mỗi phút. Khi không ai chơi, `wanted` là 1.

@@ -13,6 +13,9 @@ pre: " <b> 5.4.4. </b> "
    - `mm-builds-baro`: the server build `Server.zip`
 2. Build the WebGL client with Gzip and turn on **Decompression Fallback**. Then upload it to `mm-web-baro`.
 3. Create a CloudFront distribution named `mm-web` with the origin `mm-web-baro`. Use **Origin Access Control (OAC)** and copy the bucket policy that CloudFront gives you to the bucket. Set the default root object to `index.html`.
+
+   ![Block Public Access is on for the web bucket](/images/5-Workshop/s3-block-public-access.png)
+
 4. Go back to steps 5 and 6. Add the CloudFront domain to the Cognito callback URL and to the API CORS settings.
 
 **Check:** `https://<cloudfront-domain>` opens the Cognito sign-in page and then the game. The S3 object URL returns Access Denied.
@@ -59,6 +62,8 @@ function handler(event) {
 3. Add the behavior `/ws*` with this origin. Turn off caching and attach the function to **Viewer request**.
 
 The function accepts only EC2 host names in our Region and ports 7777-7779. All other requests get 403.
+
+![The CloudFront Function is published](/images/5-Workshop/cloudfront-function.png)
 
 **Check:** in the browser, open **Developer tools > Network > WS** during a match. The connection to `wss://<cloudfront-domain>/ws/<host>/<port>` has the status **101**.
 

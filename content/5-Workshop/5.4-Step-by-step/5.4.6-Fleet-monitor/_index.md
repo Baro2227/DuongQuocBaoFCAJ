@@ -111,8 +111,48 @@ With this formula, 0-1 match needs 1 instance, 2-4 matches need 2, 5-7 matches n
 
 Create the schedule `mm-fleet-monitor-every-minute`: rate **1 minute**, flexible time window **Off**, target `mm-fleet-monitor`, input `{}`, retry **0**. A retry is not useful, because the function runs again one minute later.
 
+![The schedule is enabled](/images/5-Workshop/eventbridge-schedule.png)
+
 **D. CloudWatch dashboard - to see the system during a demo**
 
-Create the dashboard `mm-demo` with the metrics in the namespace `Matchmaking`: `FreeServers`, `BusyServers`, `WaitingPlayers`, `DesiredServers` and `InServiceInstances`. Use the statistic **Maximum** and the period **1 minute**. Set the log retention of the 3 functions to 7 days.
+Create the dashboard `mm-demo` with the metrics in the namespace `Matchmaking`: `FreeServers`, `BusyServers`, `WaitingPlayers`, `DesiredServers` and `InServiceInstances`. Use the statistic **Maximum** and the period **1 minute**. You can create the charts by hand, or open **Actions > View/edit source** and paste this code:
+
+```json
+{
+  "widgets": [
+    {
+      "type": "metric", "x": 0, "y": 0, "width": 12, "height": 7,
+      "properties": {
+        "title": "Game server slots",
+        "region": "ap-southeast-1",
+        "view": "timeSeries", "stacked": false,
+        "stat": "Maximum", "period": 60,
+        "metrics": [
+          ["Matchmaking", "FreeServers"],
+          ["Matchmaking", "BusyServers"]
+        ],
+        "yAxis": { "left": { "min": 0 } }
+      }
+    },
+    {
+      "type": "metric", "x": 12, "y": 0, "width": 12, "height": 7,
+      "properties": {
+        "title": "Waiting players and instances",
+        "region": "ap-southeast-1",
+        "view": "timeSeries", "stacked": false,
+        "stat": "Maximum", "period": 60,
+        "metrics": [
+          ["Matchmaking", "WaitingPlayers"],
+          ["Matchmaking", "DesiredServers"],
+          ["Matchmaking", "InServiceInstances"]
+        ],
+        "yAxis": { "left": { "min": 0 } }
+      }
+    }
+  ]
+}
+```
+
+Set the log retention of the 3 functions to 7 days.
 
 **Check:** the log of `mm-fleet-monitor` has one `FLEET_TICK` line every minute. When nobody plays, `wanted` is 1.

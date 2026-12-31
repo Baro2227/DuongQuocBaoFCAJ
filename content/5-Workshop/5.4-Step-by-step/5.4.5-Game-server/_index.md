@@ -133,6 +133,14 @@ Create the lifecycle hook and the IAM permission before the warm pool. If not, t
 
 ![Three free slots in mm-servers](/images/5-Workshop/mm-servers-items.png)
 
+The Auto Scaling group has one InService instance, the lifecycle hook and 3 stopped instances in the warm pool:
+
+![Auto Scaling group, lifecycle hook and warm pool](/images/5-Workshop/asg-warm-pool.png)
+
+The EC2 console shows the same: one instance is running and 3 are stopped, in 2 Availability Zones.
+
+![EC2 instances](/images/5-Workshop/ec2-instances.png)
+
 The item `__fleet_state__` belongs to the Fleet Monitor (step 12). To look inside the server, open **Session Manager** and run:
 
 ```bash

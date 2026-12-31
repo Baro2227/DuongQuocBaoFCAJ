@@ -133,6 +133,14 @@ Tạo lifecycle hook và quyền IAM trước khi tạo warm pool. Nếu không,
 
 ![Ba slot trống trong mm-servers](/images/5-Workshop/mm-servers-items.png)
 
+Auto Scaling group có một máy InService, lifecycle hook và 3 máy stopped trong warm pool:
+
+![Auto Scaling group, lifecycle hook và warm pool](/images/5-Workshop/asg-warm-pool.png)
+
+Trang EC2 cũng cho thấy điều này: một máy đang chạy và 3 máy stopped, ở 2 Availability Zone.
+
+![Các máy EC2](/images/5-Workshop/ec2-instances.png)
+
 Item `__fleet_state__` là của Fleet Monitor (bước 12). Muốn xem bên trong server, mở **Session Manager** và chạy:
 
 ```bash
