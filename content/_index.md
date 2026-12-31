@@ -10,6 +10,10 @@ chapter: false
 ### Student Information:
 &emsp; **Full Name:** Duong Quoc Bao
 
+&emsp; **Phone Number:** 0942706844
+
+&emsp; **Email:** pierrebaobaobao@gmail.com
+
 &emsp; **University:** University of Greenwich (Vietnam)
 
 &emsp; **Major:** Computing

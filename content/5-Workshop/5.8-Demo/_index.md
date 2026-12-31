@@ -6,6 +6,18 @@ chapter: false
 pre: " <b> 5.8. </b> "
 ---
 
+### Demo video
+
+{{< youtube 5icdm7IUJYM >}}
+
+Link: [https://youtu.be/5icdm7IUJYM](https://youtu.be/5icdm7IUJYM). The video is 2 minutes 11 seconds long and has no sound. The account ID and the server addresses are hidden.
+
+The screen has 4 windows. The two windows at the top are the two players. At the bottom left is the table `mm-servers`, and at the bottom right is the dashboard `mm-demo`. The video shows:
+
+- Two players sign in, find a match and fight.
+- During the match, one slot changes from FREE to BUSY. After the match, it is FREE again.
+- The dashboard shows the busy slot later, because the Fleet Monitor runs once every minute.
+
 ### Live demo
 
 The game runs at [https://d2t9n26dud37kh.cloudfront.net](https://d2t9n26dud37kh.cloudfront.net). A new player can create an account on the sign-in page.

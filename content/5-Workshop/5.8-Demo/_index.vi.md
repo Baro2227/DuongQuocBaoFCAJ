@@ -6,6 +6,18 @@ chapter: false
 pre: " <b> 5.8. </b> "
 ---
 
+### Video demo
+
+{{< youtube 5icdm7IUJYM >}}
+
+Link: [https://youtu.be/5icdm7IUJYM](https://youtu.be/5icdm7IUJYM). Video dài 2 phút 11 giây, không có tiếng. Account ID và địa chỉ server đã được che.
+
+Màn hình có 4 cửa sổ. Hai cửa sổ phía trên là hai người chơi. Góc dưới bên trái là bảng `mm-servers`, góc dưới bên phải là dashboard `mm-demo`. Video cho thấy:
+
+- Hai người chơi đăng nhập, tìm trận và đánh với nhau.
+- Trong lúc đánh, một slot đổi từ FREE sang BUSY. Hết trận, slot trở về FREE.
+- Dashboard hiện slot bận trễ hơn, vì Fleet Monitor chạy mỗi phút một lần.
+
 ### Demo trực tiếp
 
 Game chạy tại [https://d2t9n26dud37kh.cloudfront.net](https://d2t9n26dud37kh.cloudfront.net). Người chơi mới có thể tự tạo tài khoản ở trang đăng nhập.

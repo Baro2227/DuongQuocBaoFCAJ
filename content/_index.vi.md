@@ -9,6 +9,10 @@ chapter: false
 ### Thông tin sinh viên:
 &emsp; **Họ và tên:** Dương Quốc Bảo
 
+&emsp; **Số điện thoại:** 0942706844
+
+&emsp; **Email:** pierrebaobaobao@gmail.com
+
 &emsp; **Trường:** Đại học Greenwich (Việt Nam)
 
 &emsp; **Ngành:** Computing
