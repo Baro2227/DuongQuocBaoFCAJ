@@ -12,7 +12,7 @@ pre: " <b> 5.4.4. </b> "
    - `mm-web-baro`: the WebGL build (`index.html`, `auth.js`, `Build/`, `TemplateData/`)
    - `mm-builds-baro`: the server build `Server.zip`
 
-   ![The two buckets in the S3 console](/images/5-Workshop/s3-buckets.png)
+   ![The two buckets in the S3 console](/images/5-Workshop/s3-buckets.jpg)
 
 2. Build the WebGL client with Gzip and turn on **Decompression Fallback**. Then upload it to `mm-web-baro`.
 3. Create a CloudFront distribution named `mm-web` with the origin `mm-web-baro`. Use **Origin Access Control (OAC)** and copy the bucket policy that CloudFront gives you to the bucket. Set the default root object to `index.html`, and the viewer protocol policy to **Redirect HTTP to HTTPS**.
