@@ -34,6 +34,10 @@ Tạo mỗi hàm một role, và một role cho máy EC2.
 | `mm-fleet-monitor-role` | Lambda `mm-fleet-monitor` | Xem [bước 12](../5.4.6-fleet-monitor/) |
 | `mm-gameserver-role` | EC2 | `AmazonSSMManagedInstanceCore` và policy bên dưới |
 
+Sau bước 12 có đủ 5 role. Role cuối, `mm-fleet-monitor-scheduler-role`, do EventBridge Scheduler tự tạo.
+
+![Các IAM role của project](/images/5-Workshop/iam-roles.png)
+
 Policy của `mm-matchmaker-role`:
 
 ```json
@@ -108,4 +112,6 @@ aws ssm put-parameter --name /mm/server-key --type SecureString \
   --value "$(openssl rand -hex 32)" --region ap-southeast-1
 ```
 
-**Kiểm tra:** `/mm/server-key` có trong **Systems Manager > Parameter Store**, loại SecureString.
+**Kiểm tra:** `/mm/server-key` có trong **Systems Manager > Parameter Store**, loại SecureString. Giá trị luôn được ẩn.
+
+![Server key trong Parameter Store](/images/5-Workshop/parameter-store.png)

@@ -28,6 +28,12 @@ We used the AWS Pricing Calculator on 29/12/2026 with On-Demand prices in Singap
 
 The estimate assumes that the system runs 24/7. For a short workshop, you only pay for the hours that the servers run, about $0.032 per hour for each instance, plus small amounts for the other services.
 
+### Real cost
+
+On 31/12/2026, AWS Budgets showed **$9.43** for December, and a forecast of $10.28. This is lower than the Demo estimate, because our servers did not run 24/7 for the whole month.
+
+![AWS Budgets on 31/12/2026](/images/5-Workshop/budget.png)
+
 ### How we lower the cost
 
 | Choice | Effect |

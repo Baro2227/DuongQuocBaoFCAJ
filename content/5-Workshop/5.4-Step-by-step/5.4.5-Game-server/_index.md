@@ -113,6 +113,10 @@ for P in $PORTS; do systemctl enable --now "mm-server@$P"; done
 
 The script starts 3 processes on ports 7777, 7778 and 7779. We measured one process: about 136 MB of RAM and 2-3% CPU. So 3 matches can share one small instance.
 
+This is the version that the Auto Scaling group uses now:
+
+![Launch template version 3](/images/5-Workshop/launch-template.png)
+
 **C. Auto Scaling group - to replace failed instances**
 
 Create `mm-asg` with the **Latest** version of the launch template, the 2 public subnets, and the sizes min **0**, desired **0**, max **4**. Do not add a scaling policy, because the Fleet Monitor sets the desired capacity.

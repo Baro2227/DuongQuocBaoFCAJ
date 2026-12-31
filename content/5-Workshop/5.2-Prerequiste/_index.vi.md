@@ -30,7 +30,7 @@ Game dùng Netcode for GameObjects có bật WebSocket, vì trình duyệt khôn
 Workshop này có tốn tiền. Một game server đang chạy tốn khoảng $0.032 mỗi giờ (EC2 và public IPv4). Khi bật lịch chạy của Fleet Monitor, luôn có ít nhất một máy chạy, khoảng $23-24 mỗi tháng. Làm xong nhớ theo trang [Dọn dẹp](../5.7-cleanup/).
 {{% /notice %}}
 
-1. Mở **AWS Budgets** và tạo cost budget theo tháng, có cảnh báo qua email (nhóm đặt tên `mm-monthly-budget`).
+1. Mở **AWS Budgets** và tạo cost budget theo tháng, có cảnh báo qua email. Nhớ mở email xác minh của AWS, vì cảnh báo chỉ gửi tới địa chỉ đã xác minh.
 2. Mở **Billing** và xem số credit còn lại.
 
 ### Cách đặt tên

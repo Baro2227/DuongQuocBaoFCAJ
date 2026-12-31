@@ -113,6 +113,10 @@ for P in $PORTS; do systemctl enable --now "mm-server@$P"; done
 
 Script chạy 3 process ở port 7777, 7778 và 7779. Nhóm đã đo một process: khoảng 136 MB RAM và 2-3% CPU. Vì vậy 3 trận dùng chung được một máy nhỏ.
 
+Đây là version mà Auto Scaling group đang dùng:
+
+![Launch template version 3](/images/5-Workshop/launch-template.png)
+
 **C. Auto Scaling group - để thay máy bị lỗi**
 
 Tạo `mm-asg` với launch template bản **Latest**, 2 public subnet, và min **0**, desired **0**, max **4**. Không thêm scaling policy, vì Fleet Monitor tự đặt desired capacity.

@@ -34,6 +34,10 @@ Create one role for each function and one role for the EC2 instances.
 | `mm-fleet-monitor-role` | Lambda `mm-fleet-monitor` | See [step 12](../5.4.6-fleet-monitor/) |
 | `mm-gameserver-role` | EC2 | `AmazonSSMManagedInstanceCore` and the policy below |
 
+After step 12 there are 5 roles. EventBridge Scheduler creates the last one, `mm-fleet-monitor-scheduler-role`, by itself.
+
+![IAM roles of the project](/images/5-Workshop/iam-roles.png)
+
 Policy of `mm-matchmaker-role`:
 
 ```json
@@ -108,4 +112,6 @@ aws ssm put-parameter --name /mm/server-key --type SecureString \
   --value "$(openssl rand -hex 32)" --region ap-southeast-1
 ```
 
-**Check:** `/mm/server-key` is in **Systems Manager > Parameter Store** with the type SecureString.
+**Check:** `/mm/server-key` is in **Systems Manager > Parameter Store** with the type SecureString. The value stays hidden.
+
+![The server key in Parameter Store](/images/5-Workshop/parameter-store.png)

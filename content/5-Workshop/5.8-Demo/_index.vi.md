@@ -8,15 +8,30 @@ pre: " <b> 5.8. </b> "
 
 ### Demo trực tiếp
 
-Game chạy tại [https://d2t9n26dud37kh.cloudfront.net](https://d2t9n26dud37kh.cloudfront.net). Người chơi cần một tài khoản thử do nhóm tạo sẵn trong Cognito.
+Game chạy tại [https://d2t9n26dud37kh.cloudfront.net](https://d2t9n26dud37kh.cloudfront.net). Người chơi mới có thể tự tạo tài khoản ở trang đăng nhập.
 
 Các bước demo:
 
-1. Mở trang và đăng nhập bằng tài khoản thử.
+1. Mở trang và đăng nhập. Nếu chưa có tài khoản, bấm **Create an account**.
+
+   ![Trang đăng ký](/images/5-Workshop/sign-up.png?width=400px)
+
 2. Bấm **Find match**. Ở một cửa sổ ẩn danh khác, đăng nhập tài khoản thứ hai và làm tương tự.
+
+   ![Màn hình chính của game](/images/5-Workshop/game-home.png)
+
+   ![Đang tìm trận](/images/5-Workshop/game-finding.png)
+
 3. Hai người được ghép và đánh trong cùng một trận.
+
+   ![Trận bắt đầu](/images/5-Workshop/game-start.png)
+
+   ![Trong trận](/images/5-Workshop/game-fight.png)
+
 4. Trong lúc đánh, slot trong `mm-servers` là BUSY và dashboard `mm-demo` hiện một slot bận.
 5. Hết trận, kết quả được lưu vào `mm-matches` và slot trở về FREE.
+
+   ![Kết quả trận](/images/5-Workshop/game-result.png)
 
 ### Khó khăn và cách giải quyết
 

@@ -50,4 +50,4 @@ The dashboard `mm-demo` shows free slots, busy slots, waiting players and the nu
 
 ### Alerts
 
-AWS Budgets sends an email when the monthly cost gets close to the limit. We do not use CloudWatch alarms for scaling, because the Fleet Monitor checks the servers and changes the capacity by itself every minute.
+AWS Budgets checks the monthly cost and sends an email alert to a verified address. We do not use CloudWatch alarms for scaling, because the Fleet Monitor checks the servers and changes the capacity by itself every minute.

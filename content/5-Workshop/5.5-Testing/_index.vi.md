@@ -50,4 +50,4 @@ Dashboard `mm-demo` cho thấy số slot trống, slot bận, số người ch�
 
 ### Cảnh báo
 
-AWS Budgets gửi email khi chi phí tháng gần tới giới hạn. Nhóm không dùng CloudWatch alarm để co giãn, vì Fleet Monitor tự kiểm tra server và đổi số máy mỗi phút.
+AWS Budgets theo dõi chi phí tháng và gửi email cảnh báo tới địa chỉ đã xác minh. Nhóm không dùng CloudWatch alarm để co giãn, vì Fleet Monitor tự kiểm tra server và đổi số máy mỗi phút.

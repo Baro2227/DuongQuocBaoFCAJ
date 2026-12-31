@@ -30,7 +30,7 @@ The game uses Netcode for GameObjects with WebSocket turned on, because a web br
 This workshop is not free. One running game server costs about $0.032 per hour (EC2 and public IPv4). When the Fleet Monitor schedule is on, at least one server is always running, about $23-24 per month. Follow the [Clean-up](../5.7-cleanup/) page when you finish.
 {{% /notice %}}
 
-1. Open **AWS Budgets** and create a monthly cost budget with email alerts (we use the name `mm-monthly-budget`).
+1. Open **AWS Budgets** and create a monthly cost budget with an email alert. Open the verification email from AWS, because the alert only goes to a verified address.
 2. Open **Billing** and check the credits that you have left.
 
 ### Naming

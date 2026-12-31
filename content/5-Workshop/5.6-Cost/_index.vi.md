@@ -28,6 +28,12 @@ Nhóm dùng AWS Pricing Calculator ngày 29/12/2026, giá On-Demand ở Singapor
 
 Bản ước tính giả định hệ thống chạy 24/7. Với một workshop ngắn, bạn chỉ trả tiền cho số giờ server chạy, khoảng $0.032 mỗi giờ cho mỗi máy, cộng một khoản nhỏ cho các dịch vụ khác.
 
+### Chi phí thật
+
+Ngày 31/12/2026, AWS Budgets báo tháng 12 đã dùng **$9.43**, dự báo cả tháng $10.28. Số này thấp hơn mức Demo trong bản ước tính, vì server không chạy 24/7 suốt cả tháng.
+
+![AWS Budgets ngày 31/12/2026](/images/5-Workshop/budget.png)
+
 ### Cách nhóm giảm chi phí
 
 | Lựa chọn | Tác dụng |

@@ -8,15 +8,30 @@ pre: " <b> 5.8. </b> "
 
 ### Live demo
 
-The game runs at [https://d2t9n26dud37kh.cloudfront.net](https://d2t9n26dud37kh.cloudfront.net). Players need a test account that we create in Cognito.
+The game runs at [https://d2t9n26dud37kh.cloudfront.net](https://d2t9n26dud37kh.cloudfront.net). A new player can create an account on the sign-in page.
 
 Demo steps:
 
-1. Open the page and sign in with a test account.
+1. Open the page and sign in. If you do not have an account, click **Create an account**.
+
+   ![Sign-up page](/images/5-Workshop/sign-up.png?width=400px)
+
 2. Click **Find match**. In another private window, sign in with a second account and do the same.
+
+   ![Home screen of the game](/images/5-Workshop/game-home.png)
+
+   ![Finding a match](/images/5-Workshop/game-finding.png)
+
 3. The two players are matched and fight in the same match.
+
+   ![The match starts](/images/5-Workshop/game-start.png)
+
+   ![During the match](/images/5-Workshop/game-fight.png)
+
 4. During the match, the slot in `mm-servers` is BUSY and the dashboard `mm-demo` shows one busy slot.
 5. After the match, the result is saved in `mm-matches` and the slot is FREE again.
+
+   ![The match result](/images/5-Workshop/game-result.png)
 
 ### Difficulties and solutions
 
