@@ -12,7 +12,7 @@ pre: " <b> 5.4.4. </b> "
    - `mm-web-baro`: the WebGL build (`index.html`, `auth.js`, `Build/`, `TemplateData/`)
    - `mm-builds-baro`: the server build `Server.zip`
 2. Build the WebGL client with Gzip and turn on **Decompression Fallback**. Then upload it to `mm-web-baro`.
-3. Create a CloudFront distribution named `mm-web` with the origin `mm-web-baro`. Use **Origin Access Control (OAC)** and copy the bucket policy that CloudFront gives you to the bucket. Set the default root object to `index.html`.
+3. Create a CloudFront distribution named `mm-web` with the origin `mm-web-baro`. Use **Origin Access Control (OAC)** and copy the bucket policy that CloudFront gives you to the bucket. Set the default root object to `index.html`, and the viewer protocol policy to **Redirect HTTP to HTTPS**.
 
    ![Block Public Access is on for the web bucket](/images/5-Workshop/s3-block-public-access.png)
 
@@ -59,7 +59,9 @@ function handler(event) {
 ```
 
 2. Add a second origin named `mm-ws-placeholder`. It is only a placeholder, because the function changes the origin for each request.
-3. Add the behavior `/ws*` with this origin. Turn off caching and attach the function to **Viewer request**.
+3. Add the behavior `/ws*` with this origin. Turn off caching, set the viewer protocol policy to **HTTPS only**, and attach the function to **Viewer request**.
+
+![The two CloudFront behaviors](/images/5-Workshop/cloudfront-behaviors.png)
 
 The function accepts only EC2 host names in our Region and ports 7777-7779. All other requests get 403.
 

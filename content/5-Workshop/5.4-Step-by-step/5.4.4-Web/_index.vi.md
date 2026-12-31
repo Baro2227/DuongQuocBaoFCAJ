@@ -12,7 +12,7 @@ pre: " <b> 5.4.4. </b> "
    - `mm-web-baro`: bản build WebGL (`index.html`, `auth.js`, `Build/`, `TemplateData/`)
    - `mm-builds-baro`: bản build server `Server.zip`
 2. Build client WebGL với Gzip và bật **Decompression Fallback**. Sau đó upload lên `mm-web-baro`.
-3. Tạo CloudFront distribution `mm-web` với origin `mm-web-baro`. Dùng **Origin Access Control (OAC)** và chép bucket policy mà CloudFront đưa ra vào bucket. Đặt default root object là `index.html`.
+3. Tạo CloudFront distribution `mm-web` với origin `mm-web-baro`. Dùng **Origin Access Control (OAC)** và chép bucket policy mà CloudFront đưa ra vào bucket. Đặt default root object là `index.html`, và viewer protocol policy là **Redirect HTTP to HTTPS**.
 
    ![Block Public Access đang bật cho bucket web](/images/5-Workshop/s3-block-public-access.png)
 
@@ -59,7 +59,9 @@ function handler(event) {
 ```
 
 2. Thêm origin thứ hai tên `mm-ws-placeholder`. Đây chỉ là origin tạm, vì function đổi origin cho từng request.
-3. Thêm behavior `/ws*` với origin này. Tắt cache và gắn function vào **Viewer request**.
+3. Thêm behavior `/ws*` với origin này. Tắt cache, đặt viewer protocol policy là **HTTPS only**, và gắn function vào **Viewer request**.
+
+![Hai behavior của CloudFront](/images/5-Workshop/cloudfront-behaviors.png)
 
 Function chỉ nhận tên máy EC2 trong Region của nhóm và port 7777-7779. Mọi request khác nhận 403.
 
