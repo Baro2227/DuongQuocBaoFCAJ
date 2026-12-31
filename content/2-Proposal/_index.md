@@ -12,15 +12,15 @@ pre: " <b> 2. </b> "
 
 ### 1.1 Overview
 
-In the past few years, technology, game engines and development tools have become more accessible to the public. Many individuals and small studios can now create and publish their own games. However, an online game brings more challenges than gameplay development.
+In the past few years, as technology, game engines and development tools have become more accessible to the public, many individuals and small studios can create and publish their own games. However, online game development introduces additional challenges beyond gameplay development.
 
 ### 1.2 Main challenges
 
-- **P1. High investment in physical hardware:** For a simple online boxing game, refurbishing old server racks and other devices may cost from $500 to $1000. This is not suitable for developers with a tight budget.
-- **P2. Maintenance costs:** After the hardware is deployed, operating and maintaining the servers may cost from $100 to $300 per month. This does not include the recovery costs if an incident occurs.
-- **P3. Complex server configuration:** To give players a seamless experience, developers need to set up automatic systems for matchmaking, traffic routing, synchronization and server scaling based on real-time traffic.
-- **P4. Security risk:** If authentication, authorization and data protection are not configured correctly, data can be leaked.
-- **P5. No guarantee if the server fails:** With a self-hosted server, a power outage or a fire can stop the game service. If there are no backups, data can be lost.
+- **P1. High investment in physical hardware:** Refurbishing old server racks and other devices for a simple online boxing game may cost between $500 and $1,000, which is unsuitable for developers with tight budgets.
+- **P2. Maintenance costs:** After deployment, server operation and maintenance may cost between $100 and $300 per month, excluding recovery costs when incidents occur.
+- **P3. Complex server configuration:** A seamless online experience requires systems for automatic matchmaking, traffic routing, dynamic scaling based on real-time demand, and player synchronization.
+- **P4. Security risks:** Incorrectly configured authentication, authorization and data protection can expose player information and game services to security threats.
+- **P5. Lack of resilience when a server fails:** A self-hosted service can be disrupted by incidents such as power outages or fire. Without backups and recovery mechanisms, data may be lost and the game service may become unavailable.
 
 ### 1.3 Goal
 
@@ -46,9 +46,9 @@ We build a matchmaking and auto-scaling system on AWS for a browser game. Server
 | --- | --- | --- |
 | P1. High investment in physical hardware | There is no hardware to buy. We create the servers on Amazon EC2 when we need them, and 3 matches share one instance. | EC2, EC2 Auto Scaling, Lambda |
 | P2. Maintenance costs | AWS repairs and replaces the hardware. We pay for the hours that the servers run, about $34.11 per month for the Demo scenario. AWS Budgets tracks the monthly cost and sends an alert. | EC2, Lambda, DynamoDB on-demand, AWS Budgets |
-| P3. Complex server configuration | Lambda matches the players, a CloudFront Function routes each connection, and the Fleet Monitor sets the number of instances. Every game server is created from one Launch Template and starts 3 server processes by itself, so nobody has to set it up by hand. | Lambda, CloudFront, EC2 Launch Template, EC2 Auto Scaling, EventBridge Scheduler, S3 |
-| P4. Security risk | Cognito manages the passwords, so the game never sees them. Data is encrypted at rest in DynamoDB and S3, and the server key is a SecureString in Parameter Store. Players connect with HTTPS and WSS, and the game servers accept connections only from CloudFront. | Cognito, API Gateway, CloudFront, DynamoDB, S3, Parameter Store, IAM, Shield Standard |
-| P5. No guarantee if the server fails | DynamoDB keeps copies of the data in 3 Availability Zones. Each game server sends a heartbeat every 10 seconds. A slot that is silent for more than 45 seconds gets no new match, and the failed instance is replaced. | DynamoDB, EC2 Auto Scaling, Lambda, EventBridge Scheduler, CloudWatch |
+| P3. Complex server configuration | Lambda matches the players, a CloudFront Function routes each connection, and the Fleet Monitor sets the number of instances. The game server runs the match and keeps both players in sync. Every game server is created from one Launch Template and starts 3 server processes by itself, so nobody has to set it up by hand. | Lambda, CloudFront, EC2 Launch Template, EC2 Auto Scaling, EventBridge Scheduler, S3 |
+| P4. Security risks | Cognito manages the passwords, so the game never sees them. Data is encrypted at rest in DynamoDB and S3, and the server key is a SecureString in Parameter Store. Players connect with HTTPS and WSS, and the game servers accept connections only from CloudFront. | Cognito, API Gateway, CloudFront, DynamoDB, S3, Parameter Store, IAM, Shield Standard |
+| P5. Lack of resilience when a server fails | DynamoDB keeps copies of the data in 3 Availability Zones, and the game servers can run in 2 Availability Zones. Each game server sends a heartbeat every 10 seconds. A slot that is silent for more than 45 seconds gets no new match, and the failed instance is replaced. | DynamoDB, EC2 Auto Scaling, Lambda, EventBridge Scheduler, CloudWatch |
 
 ### 2.3 Main functions
 

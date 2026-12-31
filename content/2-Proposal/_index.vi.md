@@ -12,15 +12,15 @@ pre: " <b> 2. </b> "
 
 ### 1.1 Tổng quan
 
-Vài năm gần đây, công nghệ, game engine và công cụ phát triển đã dễ tiếp cận hơn với mọi người. Nhiều cá nhân và studio nhỏ có thể tự làm và phát hành game. Tuy nhiên, làm game online có thêm nhiều thách thức ngoài phần gameplay.
+Vài năm gần đây, công nghệ, game engine và công cụ phát triển ngày càng dễ tiếp cận, nên nhiều cá nhân và studio nhỏ có thể tự làm và phát hành game. Tuy nhiên, làm game online có thêm nhiều thách thức ngoài phần gameplay.
 
 ### 1.2 Các thách thức chính
 
-- **P1. Chi phí đầu tư phần cứng cao:** Với một game boxing online đơn giản, việc tân trang lại tủ server cũ và các thiết bị khác có thể tốn từ $500 đến $1000. Mức này không phù hợp với người làm game có kinh phí hẹp.
-- **P2. Chi phí bảo trì:** Sau khi lắp phần cứng, việc vận hành và bảo trì server có thể tốn từ $100 đến $300 mỗi tháng, chưa tính chi phí khôi phục khi có sự cố.
-- **P3. Cấu hình server phức tạp:** Để người chơi có trải nghiệm liền mạch, người làm game phải dựng các hệ thống tự động cho việc ghép trận, định tuyến, đồng bộ và co giãn server theo lượng truy cập thực tế.
-- **P4. Rủi ro bảo mật:** Nếu xác thực, phân quyền và bảo vệ dữ liệu không được cấu hình đúng, dữ liệu có thể bị lộ.
-- **P5. Không có đảm bảo khi server hỏng:** Khi tự đặt server, mất điện hoặc cháy có thể làm game ngừng hoạt động. Nếu không có bản sao lưu, dữ liệu có thể mất.
+- **P1. Chi phí đầu tư phần cứng cao:** Tân trang tủ server cũ và các thiết bị khác cho một game boxing online đơn giản có thể tốn từ $500 đến $1,000, không phù hợp với người làm game có kinh phí hẹp.
+- **P2. Chi phí bảo trì:** Sau khi triển khai, việc vận hành và bảo trì server có thể tốn từ $100 đến $300 mỗi tháng, chưa tính chi phí khôi phục khi có sự cố.
+- **P3. Cấu hình server phức tạp:** Để người chơi có trải nghiệm liền mạch, cần có các hệ thống ghép trận tự động, định tuyến, co giãn theo nhu cầu thực tế và đồng bộ người chơi.
+- **P4. Rủi ro bảo mật:** Xác thực, phân quyền và bảo vệ dữ liệu cấu hình sai có thể làm lộ thông tin người chơi và khiến dịch vụ game bị tấn công.
+- **P5. Khó phục hồi khi server hỏng:** Dịch vụ tự đặt server có thể gián đoạn vì sự cố như mất điện hoặc cháy. Nếu không có bản sao lưu và cơ chế phục hồi, dữ liệu có thể mất và game có thể ngừng hoạt động.
 
 ### 1.3 Mục tiêu
 
@@ -46,9 +46,9 @@ Nhóm xây dựng hệ thống ghép trận và tự co giãn trên AWS cho mộ
 | --- | --- | --- |
 | P1. Chi phí đầu tư phần cứng cao | Không phải mua phần cứng. Nhóm tạo server trên Amazon EC2 khi cần, và 3 trận dùng chung một máy. | EC2, EC2 Auto Scaling, Lambda |
 | P2. Chi phí bảo trì | AWS lo việc sửa và thay phần cứng. Nhóm trả tiền theo số giờ server chạy, khoảng $34.11 mỗi tháng cho kịch bản Demo. AWS Budgets theo dõi chi phí tháng và gửi cảnh báo. | EC2, Lambda, DynamoDB on-demand, AWS Budgets |
-| P3. Cấu hình server phức tạp | Lambda ghép người chơi, CloudFront Function định tuyến từng kết nối, và Fleet Monitor đặt số máy. Mọi game server được tạo từ cùng một Launch Template và tự chạy 3 process server, nên không ai phải cài đặt bằng tay. | Lambda, CloudFront, EC2 Launch Template, EC2 Auto Scaling, EventBridge Scheduler, S3 |
+| P3. Cấu hình server phức tạp | Lambda ghép người chơi, CloudFront Function định tuyến từng kết nối, và Fleet Monitor đặt số máy. Game server chạy trận đấu và đồng bộ hai người chơi. Mọi game server được tạo từ cùng một Launch Template và tự chạy 3 process server, nên không ai phải cài đặt bằng tay. | Lambda, CloudFront, EC2 Launch Template, EC2 Auto Scaling, EventBridge Scheduler, S3 |
 | P4. Rủi ro bảo mật | Cognito quản lý mật khẩu, nên game không bao giờ thấy mật khẩu. Dữ liệu trong DynamoDB và S3 được mã hoá khi lưu trữ, server key là SecureString trong Parameter Store. Người chơi kết nối bằng HTTPS và WSS, game server chỉ nhận kết nối từ CloudFront. | Cognito, API Gateway, CloudFront, DynamoDB, S3, Parameter Store, IAM, Shield Standard |
-| P5. Không có đảm bảo khi server hỏng | DynamoDB giữ các bản sao dữ liệu ở 3 Availability Zone. Mỗi game server gửi heartbeat 10 giây một lần. Slot im lặng quá 45 giây sẽ không nhận trận mới, và máy lỗi được thay. | DynamoDB, EC2 Auto Scaling, Lambda, EventBridge Scheduler, CloudWatch |
+| P5. Khó phục hồi khi server hỏng | DynamoDB giữ các bản sao dữ liệu ở 3 Availability Zone, và game server chạy được ở 2 Availability Zone. Mỗi game server gửi heartbeat 10 giây một lần. Slot im lặng quá 45 giây sẽ không nhận trận mới, và máy lỗi được thay. | DynamoDB, EC2 Auto Scaling, Lambda, EventBridge Scheduler, CloudWatch |
 
 ### 2.3 Chức năng chính
 
