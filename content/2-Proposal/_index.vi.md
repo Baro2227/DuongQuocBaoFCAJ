@@ -139,7 +139,7 @@ Hệ thống chạy ở Region Singapore (`ap-southeast-1`). CloudFront, IAM, AW
 | **Security & Operations** | AWS IAM (user và role) | Cấp cho mỗi Lambda và cho máy EC2 một role riêng, chỉ có các quyền cần thiết. |
 | | AWS Systems Manager Parameter Store (`/mm/server-key`) | Lưu khoá API của server dạng SecureString, nên khoá không nằm trong code hay bản build. |
 | | AWS Systems Manager Session Manager | Mở shell vào máy EC2 mà không cần SSH key và không cần mở port 22. |
-| | AWS Budgets (`mm-monthly-budget`) | Gửi cảnh báo khi chi phí tháng gần tới giới hạn. |
+| | AWS Budgets | Gửi cảnh báo khi chi phí tháng gần tới giới hạn. |
 | | AWS CloudShell | Chạy lệnh AWS CLI ngay trên console, ví dụ tạo user test. Không cần access key dài hạn. |
 | | AWS Shield Standard | Bảo vệ CloudFront trước các kiểu tấn công DDoS phổ biến. Bật sẵn và miễn phí. |
 

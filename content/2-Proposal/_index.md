@@ -139,7 +139,7 @@ The workload runs in the Singapore Region (`ap-southeast-1`). CloudFront, IAM, A
 | **Security & Operations** | AWS IAM (users and roles) | Gives each Lambda function and the EC2 instances their own role with only the permissions they need. |
 | | AWS Systems Manager Parameter Store (`/mm/server-key`) | Stores the server API key as a SecureString, so the key is not in the code or in the build. |
 | | AWS Systems Manager Session Manager | Opens a shell on an EC2 instance without SSH keys and without port 22. |
-| | AWS Budgets (`mm-monthly-budget`) | Sends an alert when the monthly cost is close to the limit. |
+| | AWS Budgets | Sends an alert when the monthly cost is close to the limit. |
 | | AWS CloudShell | Runs AWS CLI commands from the console, for example to create test users. No long-term access key is needed. |
 | | AWS Shield Standard | Protects CloudFront from common DDoS attacks. It is on by default and free. |
 
